@@ -602,7 +602,7 @@ const pages = [
       "Avaliacoes reais de mulheres acompanhadas em medicina funcional integrativa. Fadiga, sono, hormonas e exames normais: o que mudou, por palavras delas.",
     h1: "O que dizem as mulheres que ja passaram por aqui",
     intro:
-      "Avaliacoes reais, publicadas no Google, reproduzidas aqui sem alteracoes. A maioria descreve a mesma coisa: anos a ouvir que estava tudo normal, ate alguem olhar para o conjunto. O tratamento por \u0022Dra.\u0022 e a forma como as pacientes escrevem; Catarina Veiga e especialista em medicina funcional integrativa, com cedula profissional da ACSS ao abrigo da Lei n.º 71/2013, em articulacao com o acompanhamento medico, e nao medica.",
+      "Avaliacoes reais, publicadas no Google, reproduzidas aqui sem alteracoes. A maioria descreve a mesma coisa: anos a ouvir que estava tudo normal, ate alguem olhar para o conjunto.",
     extraHtml: testemunhosHtml,
   },
   {
