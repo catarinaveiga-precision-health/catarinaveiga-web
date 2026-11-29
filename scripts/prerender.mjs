@@ -1045,6 +1045,12 @@ function generatePage({ path, title, description, h1, intro, ogImage, bodyHtml, 
     );
   }
 
+  // A fotografia da home so e precisa na home: nas outras paginas o preload
+  // gastava a rede do telemovel numa imagem que nao aparece.
+  if (path !== "/") {
+    html = html.replace(/\s*<!-- Fotografia da home:[\s\S]*?data-preload-home[\s\S]*?\/>/, "");
+  }
+
   // Inject static content into #root
   html = html.replace(
     '<div id="root"></div>',

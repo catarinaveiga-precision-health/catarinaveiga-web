@@ -13,7 +13,7 @@ import {
 } from "@/lib/leadMagnet";
 import { ButtonV2 } from "../ui/ButtonV2";
 import guiaCapa from "@/assets/guia-capa.jpg";
-import guiaSonoCapa from "@/assets/guia-sono-capa.jpg";
+import guiaSonoCapa from "@/assets/guia-sono-capa.webp";
 
 /* Popup global do guia de saciedade.
    Dispara aos 45 s OU aos 50% de scroll (o que ocorrer primeiro).

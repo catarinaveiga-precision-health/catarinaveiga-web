@@ -20,23 +20,5 @@ export default defineConfig(({ mode }) => ({
   },
   build: {
     chunkSizeWarningLimit: 600,
-    rollupOptions: {
-      output: {
-        // Only isolate truly route-specific heavy deps. Everything else
-        // shares the main bundle so React loads before any consumer.
-        manualChunks: (id) => {
-          if (!id.includes("node_modules")) return;
-          // PDF generation is heavy and only used on /avaliacao
-          if (
-            id.includes("jspdf") ||
-            id.includes("html2canvas") ||
-            id.includes("purify") ||
-            id.includes("dompurify")
-          ) {
-            return "pdf";
-          }
-        },
-      },
-    },
   },
 }));

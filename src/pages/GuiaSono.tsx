@@ -8,7 +8,7 @@ import { Eyebrow } from "@/components/v2/ui/Eyebrow";
 import { ButtonV2 } from "@/components/v2/ui/ButtonV2";
 import { FadeUp } from "@/components/v2/motion/FadeUp";
 import { submitGuiaSono, GUIA_SONO_PDF_URL } from "@/lib/leadMagnet";
-import capaSono from "@/assets/guia-sono-capa.jpg";
+import capaSono from "@/assets/guia-sono-capa.webp";
 import pagRitmo from "@/assets/guia-sono-ritmo.jpg";
 import pagErro from "@/assets/guia-sono-erro.jpg";
 import pagProtocolo from "@/assets/guia-sono-protocolo.jpg";

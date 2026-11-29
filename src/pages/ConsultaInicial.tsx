@@ -1,8 +1,8 @@
 import { Helmet } from "react-helmet-async";
 import "@/styles/consulta.css";
 
-import heroPortrait from "@/assets/catarina-hero.jpg";
-import bandPhoto from "@/assets/en-consult-notes.jpg";
+import heroPortrait from "@/assets/catarina-hero.webp";
+import bandPhoto from "@/assets/en-consult-notes.webp";
 import signPortrait from "@/assets/catarina-sobre-portrait.jpg";
 
 import { acuityUrl } from "@/lib/acuity";

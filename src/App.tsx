@@ -3,39 +3,80 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
-import IndexV2 from "./pages/IndexV2";
-import IndexV3 from "./pages/IndexV3";
-import ConsultaInicial from "./pages/ConsultaInicial";
-import NotFound from "./pages/NotFound";
-import AvisoLegal from "./pages/AvisoLegal";
-import PoliticaPrivacidade from "./pages/PoliticaPrivacidade";
-import TermosUtilizacao from "./pages/TermosUtilizacao";
-import BlogPage from "./pages/BlogPage";
-import BlogArticle from "./pages/BlogArticle";
-import Metodo from "./pages/Metodo";
-import SobreNova from "./pages/SobreV3";
-import Avaliacao from "./pages/Avaliacao";
-import FerritinaBaixa from "./pages/FerritinaBaixa";
-import Recursos from "./pages/Recursos";
-import Links from "./pages/Links";
-import VitaminaD from "./pages/VitaminaD";
-import InsulinaJejum from "./pages/InsulinaJejum";
-import FadigaExamesNormais from "./pages/FadigaExamesNormais";
-import PerimenopausaSintomas from "./pages/PerimenopausaSintomas";
-import TshNormal from "./pages/TshNormal";
-import MedicinaFuncional from "./pages/MedicinaFuncional";
-import MedicinaFuncionalVsConvencional from "./pages/MedicinaFuncionalVsConvencional";
-import PequenosAlmocosRicosProteina from "./pages/PequenosAlmocosRicosProteina";
-import ExamesNormaisMasSintomas from "./pages/ExamesNormaisMasSintomas";
-import SegundaOpiniaoAnalises from "./pages/SegundaOpiniaoAnalises";
-import Testemunhos from "./pages/Testemunhos";
-import Aletheia from "./pages/Aletheia";
-import GuiaSaciedade from "./pages/GuiaSaciedade";
-import GuiaSono from "./pages/GuiaSono";
-import EnglishConsultations from "./pages/EnglishConsultations";
 import { LeadMagnetPopup } from "./components/v2/leadmagnet/LeadMagnetPopup";
 import { HelmetProvider } from "react-helmet-async";
 import SEOCanonical from "./components/SEOCanonical";
+import { Suspense } from "react";
+import { pagina, precarregar } from "./lib/pagina";
+
+/* Cada pagina e um ficheiro separado (29/11/2026): o telemovel so descarrega
+   o codigo da pagina que abriu, em vez do site inteiro. O main.tsx carrega a
+   pagina de entrada antes de desenhar, por isso nao ha ecra em branco. */
+const IndexV2 = pagina(() => import("./pages/IndexV2"));
+const IndexV3 = pagina(() => import("./pages/IndexV3"));
+const ConsultaInicial = pagina(() => import("./pages/ConsultaInicial"));
+const NotFound = pagina(() => import("./pages/NotFound"));
+const AvisoLegal = pagina(() => import("./pages/AvisoLegal"));
+const PoliticaPrivacidade = pagina(() => import("./pages/PoliticaPrivacidade"));
+const TermosUtilizacao = pagina(() => import("./pages/TermosUtilizacao"));
+const BlogPage = pagina(() => import("./pages/BlogPage"));
+const BlogArticle = pagina(() => import("./pages/BlogArticle"));
+const Metodo = pagina(() => import("./pages/Metodo"));
+const SobreNova = pagina(() => import("./pages/SobreV3"));
+const Avaliacao = pagina(() => import("./pages/Avaliacao"));
+const FerritinaBaixa = pagina(() => import("./pages/FerritinaBaixa"));
+const Recursos = pagina(() => import("./pages/Recursos"));
+const Links = pagina(() => import("./pages/Links"));
+const VitaminaD = pagina(() => import("./pages/VitaminaD"));
+const InsulinaJejum = pagina(() => import("./pages/InsulinaJejum"));
+const FadigaExamesNormais = pagina(() => import("./pages/FadigaExamesNormais"));
+const PerimenopausaSintomas = pagina(() => import("./pages/PerimenopausaSintomas"));
+const TshNormal = pagina(() => import("./pages/TshNormal"));
+const MedicinaFuncional = pagina(() => import("./pages/MedicinaFuncional"));
+const MedicinaFuncionalVsConvencional = pagina(() => import("./pages/MedicinaFuncionalVsConvencional"));
+const PequenosAlmocosRicosProteina = pagina(() => import("./pages/PequenosAlmocosRicosProteina"));
+const ExamesNormaisMasSintomas = pagina(() => import("./pages/ExamesNormaisMasSintomas"));
+const SegundaOpiniaoAnalises = pagina(() => import("./pages/SegundaOpiniaoAnalises"));
+const Testemunhos = pagina(() => import("./pages/Testemunhos"));
+const Aletheia = pagina(() => import("./pages/Aletheia"));
+const GuiaSaciedade = pagina(() => import("./pages/GuiaSaciedade"));
+const GuiaSono = pagina(() => import("./pages/GuiaSono"));
+const EnglishConsultations = pagina(() => import("./pages/EnglishConsultations"));
+
+export const rotasPaginas = [
+  ["/", IndexV3],
+  ["/v2", IndexV2],
+  ["/consulta-inicial", ConsultaInicial],
+  ["/metodo", Metodo],
+  ["/sobre", SobreNova],
+  ["/avaliacao", Avaliacao],
+  ["/aviso-legal", AvisoLegal],
+  ["/politica-privacidade", PoliticaPrivacidade],
+  ["/termos-utilizacao", TermosUtilizacao],
+  ["/blog", BlogPage],
+  ["/blog/:slug", BlogArticle],
+  ["/ferritina-baixa-sintomas", FerritinaBaixa],
+  ["/recursos", Recursos],
+  ["/links", Links],
+  ["/vitamina-d-valores-funcionais", VitaminaD],
+  ["/insulina-jejum-o-que-significa", InsulinaJejum],
+  ["/fadiga-exames-normais", FadigaExamesNormais],
+  ["/perimenopausa-sintomas", PerimenopausaSintomas],
+  ["/segunda-opiniao-analises-normais", SegundaOpiniaoAnalises],
+  ["/testemunhos", Testemunhos],
+  ["/tsh-normal-mas-com-sintomas", TshNormal],
+  ["/medicina-funcional", MedicinaFuncional],
+  ["/medicina-funcional-vs-convencional", MedicinaFuncionalVsConvencional],
+  ["/pequenos-almocos-ricos-em-proteina", PequenosAlmocosRicosProteina],
+  ["/exames-normais-mas-sintomas", ExamesNormaisMasSintomas],
+  ["/aletheia", Aletheia],
+  ["/guia-saciedade", GuiaSaciedade],
+  ["/guia-sono", GuiaSono],
+  ["/english-consultations", EnglishConsultations],
+  ["*", NotFound],
+] as const;
+
+export const precarregarPagina = (pathname: string) => precarregar(rotasPaginas, pathname);
 
 const queryClient = new QueryClient();
 
@@ -47,6 +88,7 @@ const App = () => (
         <Sonner />
         <BrowserRouter>
           <SEOCanonical />
+          <Suspense fallback={null}>
           <Routes>
             <Route path="/" element={<IndexV3 />} />
             <Route path="/v2" element={<IndexV2 />} />
@@ -90,6 +132,7 @@ const App = () => (
             <Route path="/nsdr-descanso-profundo-sem-dormir-para-melhorar-saude-e-produtividade/" element={<Navigate to="/blog/nervo-vago-como-ativar-mulher" replace />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
+          </Suspense>
           <LeadMagnetPopup />
         </BrowserRouter>
       </TooltipProvider>

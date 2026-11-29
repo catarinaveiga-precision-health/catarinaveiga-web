@@ -1,4 +1,4 @@
-import consultaFoto from "@/assets/en-consult-notes.jpg";
+import consultaFoto from "@/assets/en-consult-notes.webp";
 
 /**
  * Faixa de imagem de largura total, entre a qualificação e a prova social.

@@ -8,7 +8,7 @@ import { PlanoDoc } from "../clinical/PlanoDoc";
 // Fotografia real da secretária de trabalho (análises, gráficos, apontamentos).
 // Substituiu editorial-featured.jpg, stock gerado por IA com uma cama e um chá,
 // que era registo wellness e não dizia nada sobre o trabalho clínico.
-import editorialPhoto from "@/assets/en-consult-desk.jpg";
+import editorialPhoto from "@/assets/en-consult-desk.webp";
 import { acuityUrl } from "@/lib/acuity";
 
 const itens = [

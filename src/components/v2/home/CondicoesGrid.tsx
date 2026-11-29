@@ -4,14 +4,14 @@ import { Container } from "../ui/Container";
 import { Eyebrow } from "../ui/Eyebrow";
 import { FadeUp } from "../motion/FadeUp";
 
-import imgFadiga from "@/assets/condicoes/fadiga.jpg";
-import imgTiroide from "@/assets/condicoes/tiroide.jpg";
-import imgFerro from "@/assets/condicoes/ferro.jpg";
-import imgPerimenopausa from "@/assets/condicoes/perimenopausa.jpg";
-import imgCiclo from "@/assets/condicoes/ciclo.jpg";
-import imgMetabolismo from "@/assets/condicoes/metabolismo.jpg";
-import imgDigestao from "@/assets/condicoes/digestao.jpg";
-import imgExames from "@/assets/condicoes/exames.jpg";
+import imgFadiga from "@/assets/condicoes/fadiga.webp";
+import imgTiroide from "@/assets/condicoes/tiroide.webp";
+import imgFerro from "@/assets/condicoes/ferro.webp";
+import imgPerimenopausa from "@/assets/condicoes/perimenopausa.webp";
+import imgCiclo from "@/assets/condicoes/ciclo.webp";
+import imgMetabolismo from "@/assets/condicoes/metabolismo.webp";
+import imgDigestao from "@/assets/condicoes/digestao.webp";
+import imgExames from "@/assets/condicoes/exames.webp";
 
 /* Terceira forma desta secção (2026-08-24), decalcada do desenho real da
    "Symptoms and conditions we treat at the root" da Parsley: cartões
