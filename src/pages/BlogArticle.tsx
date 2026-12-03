@@ -2,7 +2,7 @@ import { useParams, Link } from "react-router-dom";
 import { ArrowLeft, Link2, Facebook, Linkedin } from "lucide-react";
 import { NavbarV2 } from "@/components/v2/layout/NavbarV2";
 import { ArticleLeadMagnetCTA } from "@/components/v2/leadmagnet/ArticleLeadMagnetCTA";
-import guiaSonoCapa from "@/assets/guia-sono-capa.jpg";
+import guiaSonoCapa from "@/assets/guia-sono-capa.webp";
 import lerASeguir from "@/data/blog-ler-a-seguir.json";
 import blogSeo from "@/data/blog-seo.json";
 import blogVideos from "@/data/blog-videos.json";

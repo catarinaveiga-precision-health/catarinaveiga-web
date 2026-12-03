@@ -1,6 +1,6 @@
 import { createRoot } from "react-dom/client";
 import { inject } from "@vercel/analytics";
-import App from "./App.tsx";
+import App, { precarregarPagina } from "./App.tsx";
 import { LanguageProvider } from "./contexts/LanguageContext";
 import { initOutboundTracking } from "./lib/analytics";
 import "./index.css";
@@ -15,8 +15,12 @@ inject();
 // conversão do site.
 initOutboundTracking();
 
-createRoot(document.getElementById("root")!).render(
-  <LanguageProvider>
-    <App />
-  </LanguageProvider>
-);
+// Carrega primeiro o codigo da pagina aberta; ate la fica visivel o HTML
+// estatico do prerender.
+precarregarPagina(window.location.pathname).then(() => {
+  createRoot(document.getElementById("root")!).render(
+    <LanguageProvider>
+      <App />
+    </LanguageProvider>
+  );
+});

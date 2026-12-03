@@ -4,9 +4,9 @@ import { motion } from "framer-motion";
 import { Container } from "../ui/Container";
 import { FadeUp } from "../motion/FadeUp";
 import { acuityUrl } from "@/lib/acuity";
-import consultaFoto from "@/assets/en-consult-desk.jpg";
+import consultaFoto from "@/assets/en-consult-desk.webp";
 import guiaCapa from "@/assets/guia-capa.jpg";
-import guiaSonoCapa from "@/assets/guia-sono-capa.jpg";
+import guiaSonoCapa from "@/assets/guia-sono-capa.webp";
 import retrato from "@/assets/catarina-retrato-creme.jpg";
 
 /* Blocos da página inicial no formato do drwillcole.com: cada bloco uma

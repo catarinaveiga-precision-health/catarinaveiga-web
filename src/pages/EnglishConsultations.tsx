@@ -3,10 +3,10 @@ import { useFadeUp } from "@/hooks/useFadeUp";
 import { Separator } from "@/components/ui/separator";
 import { NavbarV2 } from "@/components/v2/layout/NavbarV2";
 import { FooterV2 } from "@/components/v2/layout/FooterV2";
-import catarinaHero from "@/assets/catarina-hero.jpg";
+import catarinaHero from "@/assets/catarina-hero.webp";
 import catarinaPortrait from "@/assets/catarina-sobre-portrait.jpg";
-import notesImage from "@/assets/en-consult-notes.jpg";
-import deskImage from "@/assets/en-consult-desk.jpg";
+import notesImage from "@/assets/en-consult-notes.webp";
+import deskImage from "@/assets/en-consult-desk.webp";
 
 const BOOKING_URL = "https://catarinaveigaagendamento.as.me/";
 

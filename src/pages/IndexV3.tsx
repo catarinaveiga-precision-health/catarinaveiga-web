@@ -44,10 +44,13 @@ const HeroWC = () => (
             />
             <motion.img
               src="/catarina-hero-recorte.webp"
+              srcSet="/catarina-hero-recorte-600.webp 600w, /catarina-hero-recorte.webp 800w"
+              sizes="(max-width: 767px) 256px, 384px"
               alt="Catarina Veiga"
               width={800}
               height={1200}
               loading="eager"
+              {...{ fetchpriority: "high" }}
               decoding="async"
               className="absolute bottom-0 inset-x-0 mx-auto h-[96%] w-auto max-w-none"
               initial={{ scale: 1.06 }}

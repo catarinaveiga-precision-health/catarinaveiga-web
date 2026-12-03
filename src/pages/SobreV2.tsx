@@ -14,7 +14,7 @@ import { GRAO, Falta, Pill, Moldura } from "@/components/v2/sobre/Pecas";
 import retratoCamisa from "@/assets/catarina-retrato-camisa.jpg";
 import retratoCreme from "@/assets/catarina-retrato-creme.jpg";
 import retratoVerde from "@/assets/catarina-retrato-verde.jpg";
-import consultaFoto from "@/assets/en-consult-desk.jpg";
+import consultaFoto from "@/assets/en-consult-desk.webp";
 
 /*
   Nova página Sobre (03/10), sobre a Catarina e não sobre a paciente.
