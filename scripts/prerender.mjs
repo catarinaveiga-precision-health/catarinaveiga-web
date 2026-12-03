@@ -14,7 +14,7 @@
  * Usage:  node scripts/prerender.mjs   (runs automatically after vite build)
  */
 
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from "fs";
+import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from "fs";
 import { dirname, join } from "path";
 import { fileURLToPath } from "url";
 
@@ -1049,6 +1049,20 @@ function generatePage({ path, title, description, h1, intro, ogImage, bodyHtml, 
   // gastava a rede do telemovel numa imagem que nao aparece.
   if (path !== "/") {
     html = html.replace(/\s*<!-- Fotografia da home:[\s\S]*?data-preload-home[\s\S]*?\/>/, "");
+  }
+
+  // Consulta inicial: a fotografia do topo so era pedida depois de o JavaScript
+  // correr (~4,5 s em telemovel). Com o preload, o browser pede-a logo.
+  if (path === "/consulta-inicial") {
+    const assets = readdirSync(join(DIST, "assets"));
+    const f800 = assets.find((f) => /^catarina-hero-[\w-]{8}\.webp$/.test(f));
+    const f600 = assets.find((f) => /^catarina-hero-600-[\w-]{8}\.webp$/.test(f));
+    if (f800 && f600) {
+      html = html.replace(
+        "</head>",
+        `  <link rel="preload" as="image" href="/assets/${f800}" imagesrcset="/assets/${f600} 600w, /assets/${f800} 800w" imagesizes="(max-width: 767px) calc(100vw - 48px), 560px" fetchpriority="high" />\n  </head>`
+      );
+    }
   }
 
   // Inject static content into #root
