@@ -23,19 +23,19 @@ const sintomas = [
 const opcoes = [
   {
     title: "Ovos mexidos com espinafres e queijo feta",
-    desc: "Dois ovos inteiros + 30 g de queijo feta + punhado de espinafres = ~25 g de proteína. Pronto em 5 minutos.",
+    desc: "Três ovos inteiros + 40 g de queijo feta + punhado de espinafres = ~24 g de proteína. Pronto em 5 minutos.",
   },
   {
     title: "Iogurte grego com sementes e nozes",
-    desc: "170 g de iogurte grego (não magro) + 1 colher de sopa de sementes de cânhamo + nozes = ~22 g de proteína.",
+    desc: "170 g de skyr ou iogurte grego estriado (não magro) + 2 colheres de sopa de sementes de cânhamo + nozes = ~25 g de proteína.",
   },
   {
     title: "Panquecas de aveia com proteína",
-    desc: "1 ovo + 40 g de aveia + 1 dose de proteína whey + canela. Bater e cozinhar na frigideira = ~28 g de proteína.",
+    desc: "1 ovo + 40 g de aveia + 1 dose de proteína whey + canela. Bater e cozinhar na frigideira = ~30 g de proteína.",
   },
   {
     title: "Torrada com salmão fumado e ovo",
-    desc: "1 fatia de pão de fermentação lenta + 50 g de salmão fumado + 1 ovo cozido = ~24 g de proteína.",
+    desc: "1 fatia de pão de fermentação lenta + 50 g de salmão fumado + 2 ovos cozidos = ~27 g de proteína.",
   },
   {
     title: "Batido proteico com manteiga de amendoim",
@@ -43,8 +43,27 @@ const opcoes = [
   },
   {
     title: "Overnight oats com proteína",
-    desc: "40 g de aveia + 170 g de iogurte grego + sementes de chia + frutos vermelhos. Preparar na noite anterior = ~20 g de proteína.",
+    desc: "40 g de aveia + 170 g de skyr ou iogurte grego estriado + sementes de chia + frutos vermelhos. Preparar na noite anterior = ~25 g de proteína.",
   },
+];
+
+const tabelaProteina: [string, string, string][] = [
+  ["Ovos", "2 ovos (M)", "~13 g"],
+  ["Skyr natural", "150 g", "~16 g"],
+  ["Iogurte grego natural", "150 g", "~5 a 9 g (conforme a marca)"],
+  ["Queijo cottage", "100 g", "~11 g"],
+  ["Requeijão", "100 g", "~10 g"],
+  ["Queijo feta", "30 g", "~4 g"],
+  ["Salmão fumado", "50 g", "~11 g"],
+  ["Fiambre de peru", "50 g", "~9 g"],
+  ["Tofu firme", "100 g", "~12 a 15 g"],
+  ["Proteína em pó (whey)", "1 dose (30 g)", "~22 a 24 g"],
+  ["Leite", "200 ml", "~7 g"],
+  ["Bebida de soja", "200 ml", "~6 g"],
+  ["Aveia", "40 g", "~5 g"],
+  ["Sementes de cânhamo", "2 colheres de sopa (20 g)", "~6 g"],
+  ["Manteiga de amendoim", "1 colher de sopa (15 g)", "~4 g"],
+  ["Pão de fermentação lenta", "1 fatia (40 g)", "~4 g"],
 ];
 
 const beneficios = [
@@ -72,6 +91,14 @@ const FAQSection = () => {
     {
       q: "Quanta proteína devo comer ao pequeno-almoço?",
       a: "O valor ideal para a maioria das mulheres adultas situa-se entre 25 e 30 g de proteína. Esta quantidade activa de forma eficaz as hormonas de saciedade e contribui para a estabilização da glicemia ao longo da manhã.",
+    },
+    {
+      q: "Como chegar a 30 g de proteína ao pequeno-almoço sem ovos?",
+      a: "Combinando duas fontes: 170 g de skyr com 2 colheres de sopa de sementes de cânhamo e nozes dá cerca de 25 g; um batido com 200 ml de leite, uma dose de proteína whey e manteiga de amendoim passa os 30 g. Queijo cottage, requeijão e salmão fumado também ajudam.",
+    },
+    {
+      q: "E sem lacticínios?",
+      a: "Tofu firme mexido (cerca de 12 a 15 g por 100 g), bebida de soja (cerca de 6 g por 200 ml), proteína de ervilha ou de arroz em pó, sementes de cânhamo e manteiga de amendoim. Um batido com bebida de soja, uma dose de proteína vegetal e manteiga de amendoim chega aos 30 g.",
     },
     {
       q: "O que acontece se o meu pequeno-almoço não tiver proteína suficiente?",
@@ -136,10 +163,12 @@ const PequenosAlmocosRicosProteina = () => {
       "Descubra porque um pequeno-almoço com 25–30 g de proteína estabiliza energia, reduz cravings e apoia a saúde hormonal — especialmente na perimenopausa.",
     url: "https://www.catarinaveiga.com/pequenos-almocos-ricos-em-proteina",
     inLanguage: "pt",
+    dateModified: "2026-12-04",
     author: {
       "@type": "Person",
       name: "Catarina Veiga",
       url: "https://www.catarinaveiga.com/sobre",
+      jobTitle: "Functional Medicine Practitioner",
     },
     publisher: {
       "@type": "Organization",
@@ -166,6 +195,22 @@ const PequenosAlmocosRicosProteina = () => {
           { label: "Pequenos-almoços proteicos" },
         ]}
       />
+
+      <section className="bg-background px-6 pt-4 pb-0">
+        <div className="max-w-3xl mx-auto border-l-2 border-matcha/60 pl-6 py-2">
+          <p className="font-sans text-[11px] font-normal tracking-[0.25em] uppercase text-matcha mb-4">
+            Em resumo
+          </p>
+          <ul className="space-y-3 font-sans text-foreground/85 text-[17px] leading-[1.7] list-disc pl-5">
+            <li>Um pequeno-almoço proteico tem 25 a 30 g de proteína: menos fome a meio da manhã, glicemia mais estável e mais massa muscular preservada.</li>
+            <li>A maioria dos pequenos-almoços habituais (pão com manteiga, cereais com leite) fica entre 6 e 10 g.</li>
+            <li>Chega-se aos 25 g juntando duas ou três fontes: por exemplo, 3 ovos com 40 g de feta, ou 170 g de skyr com sementes de cânhamo e nozes.</li>
+          </ul>
+          <p className="font-sans text-[14px] text-foreground/60 mt-6">
+            Por Catarina Veiga, Functional Medicine Practitioner, 21 anos de prática clínica em saúde da mulher · Atualizado a 4 de dezembro de 2026
+          </p>
+        </div>
+      </section>
 
       <SEOContentSection
         label="A ciência"
@@ -241,6 +286,35 @@ const PequenosAlmocosRicosProteina = () => {
             fadiga com exames normais
           </Link>
           , esta pode ser uma das primeiras alterações a considerar.
+        </p>
+      </SEOContentSection>
+
+      <SEOContentSection
+        label="Tabela"
+        title="Quanta proteína tem cada alimento do pequeno-almoço"
+      >
+        <div className="overflow-x-auto">
+          <table className="w-full text-left text-[15px] border-collapse">
+            <thead>
+              <tr className="border-b border-foreground/20">
+                <th className="py-2 pr-4 font-medium">Alimento</th>
+                <th className="py-2 pr-4 font-medium">Porção</th>
+                <th className="py-2 font-medium">Proteína</th>
+              </tr>
+            </thead>
+            <tbody>
+              {tabelaProteina.map(([alimento, porcao, proteina]) => (
+                <tr key={alimento} className="border-b border-foreground/10">
+                  <td className="py-2 pr-4">{alimento}</td>
+                  <td className="py-2 pr-4">{porcao}</td>
+                  <td className="py-2">{proteina}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="text-[15px] text-foreground/70">
+          Valores aproximados. No iogurte grego, a proteína varia muito entre marcas: confirme no rótulo.
         </p>
       </SEOContentSection>
 
@@ -325,6 +399,18 @@ const PequenosAlmocosRicosProteina = () => {
       </SEOContentSection>
 
       <FAQSection />
+
+      <section className="bg-background px-6 pb-20">
+        <div className="max-w-3xl mx-auto">
+          <p className="font-sans text-[11px] font-normal tracking-[0.25em] uppercase text-matcha mb-4">
+            Referências
+          </p>
+          <ul className="space-y-2 font-sans text-[14px] text-foreground/70 leading-[1.6]">
+            <li>Leidy HJ et al. Beneficial effects of a higher-protein breakfast on the appetitive, hormonal, and neural signals controlling energy intake regulation in overweight/obese, "breakfast-skipping," late-adolescent girls. Am J Clin Nutr. 2013;97(4):677-88.</li>
+            <li>Mamerow MM et al. Dietary protein distribution positively influences 24-h muscle protein synthesis in healthy adults. J Nutr. 2014;144(6):876-80.</li>
+          </ul>
+        </div>
+      </section>
 
       <SEOLeadMagnetCTA />
 

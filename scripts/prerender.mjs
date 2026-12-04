@@ -672,6 +672,14 @@ const pages = [
         a: "O valor ideal para a maioria das mulheres adultas situa-se entre 25 e 30 g de proteína. Esta quantidade activa de forma eficaz as hormonas de saciedade e contribui para a estabilização da glicemia ao longo da manhã.",
       },
       {
+        q: "Como chegar a 30 g de proteína ao pequeno-almoço sem ovos?",
+        a: "Combinando duas fontes: 170 g de skyr com 2 colheres de sopa de sementes de cânhamo e nozes dá cerca de 25 g; um batido com 200 ml de leite, uma dose de proteína whey e manteiga de amendoim passa os 30 g. Queijo cottage, requeijão e salmão fumado também ajudam.",
+      },
+      {
+        q: "E sem lacticínios?",
+        a: "Tofu firme mexido (cerca de 12 a 15 g por 100 g), bebida de soja (cerca de 6 g por 200 ml), proteína de ervilha ou de arroz em pó, sementes de cânhamo e manteiga de amendoim. Um batido com bebida de soja, uma dose de proteína vegetal e manteiga de amendoim chega aos 30 g.",
+      },
+      {
         q: "O que acontece se o meu pequeno-almoço não tiver proteína suficiente?",
         a: "Um pequeno-almoço pobre em proteína e rico em hidratos simples gera um pico de glicemia seguido de uma quebra rápida, o que se traduz em fome, irritabilidade, cravings e nevoeiro mental antes do almoço.",
       },
@@ -1119,7 +1127,7 @@ const LASTMOD_ROTAS = {
   "/consulta-inicial": "2026-10-03",
   // 18/11: o HTML estatico passou a incluir o corpo completo (prerender-bodies).
   // Mudou o que os rastreadores veem, nao o texto da pagina.
-  "/pequenos-almocos-ricos-em-proteina": "2026-11-18",
+  "/pequenos-almocos-ricos-em-proteina": "2026-12-04",
   "/vitamina-d-valores-funcionais": "2026-11-18",
   "/fadiga-exames-normais": "2026-11-18",
   "/exames-normais-mas-sintomas": "2026-11-18",
