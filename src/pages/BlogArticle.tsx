@@ -19,6 +19,22 @@ import type { PortableTextComponents } from "@portabletext/react";
 import { Helmet } from "react-helmet-async";
 import { extractFaqFromBody, buildFaqJsonLd } from "@/lib/extractFaqFromBody";
 import avisosSoLeitores from "@/data/avisos-so-leitores.json";
+import ligacoesCorrigidas from "@/data/ligacoes-corrigidas.json";
+
+// Ligações internas escritas no corpo dos artigos (Sanity): passam a relativas
+// e ao endereço final, como no HTML estático (scripts/prerender.mjs), para não
+// haver 404 nem saltos de redirecionamento.
+const LIGACOES_CORRIGIDAS = ligacoesCorrigidas.mapa as Record<string, string>;
+const normalizarHref = (href?: string) => {
+  let h = (href || "").trim();
+  h = h.replace(/^https?:\/\/(www\.)?catarinaveiga\.com(?=\/|$)/i, "") || (h ? "/" : h);
+  if (h.startsWith("/")) {
+    const [caminho, resto = ""] = h.split(/(?=[?#])/, 2);
+    const limpo = caminho.length > 1 ? caminho.replace(/\/$/, "") : caminho;
+    h = (LIGACOES_CORRIGIDAS[limpo] || limpo) + resto;
+  }
+  return h;
+};
 
 // Avisos que so os leitores veem: fora do HTML dos bots (scripts/prerender.mjs)
 // e com data-nosnippet aqui, para o Google nao os usar em snippets nem resumos.
@@ -32,6 +48,10 @@ const eAvisoLeitores = (value: { children?: unknown[] }) =>
 
 const portableTextComponents: PortableTextComponents = {
   block: {
+    // O h1 da página é o título do artigo: um h1 no corpo passa a h2.
+    h1: ({ children }) => (
+      <h2 className="font-serif text-2xl md:text-3xl text-v2-ink mt-12 mb-4">{children}</h2>
+    ),
     h2: ({ children }) => (
       <h2 className="font-serif text-2xl md:text-3xl text-v2-ink mt-12 mb-4">{children}</h2>
     ),
@@ -57,7 +77,7 @@ const portableTextComponents: PortableTextComponents = {
     em: ({ children }) => <em>{children}</em>,
     link: ({ children, value }) => (
       <a
-        href={value?.href}
+        href={normalizarHref(value?.href)}
         target="_blank"
         rel="noopener noreferrer"
         className="text-v2-golden hover:text-v2-golden underline transition-colors"

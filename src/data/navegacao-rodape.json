@@ -1,0 +1,15 @@
+{
+  "_nota": "Ligações do rodapé (04/12/2026). Fonte única: lida pelo FooterV2.tsx e pelo scripts/prerender.mjs, para o HTML estático ter as mesmas ligações internas que a página montada.",
+  "itens": [
+    { "label": "Início", "href": "/" },
+    { "label": "Consulta inicial", "href": "/consulta-inicial" },
+    { "label": "Medicina funcional vs convencional", "href": "/medicina-funcional-vs-convencional" },
+    { "label": "Segunda opinião sobre análises", "href": "/segunda-opiniao-analises-normais" },
+    { "label": "Interpretar análises", "href": "/avaliacao" },
+    { "label": "Sobre", "href": "/sobre" },
+    { "label": "Testemunhos", "href": "/testemunhos" },
+    { "label": "Biblioteca", "href": "/recursos" },
+    { "label": "Blog", "href": "/blog" },
+    { "label": "English consultations", "href": "/english-consultations" }
+  ]
+}

@@ -2,18 +2,10 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Container } from "../ui/Container";
 import { ButtonV2 } from "../ui/ButtonV2";
+import navegacao from "@/data/navegacao-rodape.json";
 
-const navItems = [
-  { label: "Início", href: "/" },
-  { label: "Consulta inicial", href: "/consulta-inicial" },
-  { label: "Medicina funcional vs convencional", href: "/medicina-funcional-vs-convencional" },
-  { label: "Segunda opinião sobre análises", href: "/segunda-opiniao-analises-normais" },
-  { label: "Interpretar análises", href: "/avaliacao" },
-  { label: "Sobre", href: "/sobre" },
-  { label: "Biblioteca", href: "/recursos" },
-  { label: "Blog", href: "/blog" },
-  { label: "English consultations", href: "/english-consultations" },
-];
+// Fonte única partilhada com o scripts/prerender.mjs (HTML estático).
+const navItems: { label: string; href: string }[] = navegacao.itens;
 
 export const FooterV2 = () => {
   const [email, setEmail] = useState("");
