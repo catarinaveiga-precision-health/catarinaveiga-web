@@ -1145,7 +1145,7 @@ function generatePage({ path, title, description, h1, intro, ogImage, bodyHtml, 
 // o lastmod de sites que o inflacionam, por isso so se acrescenta aqui o que
 // mudou de facto, e com a data em que mudou.
 const LASTMOD_BLOG_CODIGO = {
-  "acordar-as-4-da-manha-perimenopausa": "2026-08-26", // titulo curto (f421e11)
+  "acordar-as-4-da-manha-perimenopausa": "2026-12-04", // titulo e descricao novos (antes: 26 ago, titulo curto, f421e11)
   "glicemia-normal-resistencia-insulina": "2026-10-14", // titulo e descricao
   "nervo-vago-como-ativar-mulher": "2026-10-14",
   "colesterol-alto-mulher-causas-hormonais": "2026-10-14",
@@ -1282,6 +1282,14 @@ async function main() {
   // A palavra que a distingue de todos os concorrentes, perimenopausa, era
   // precisamente a que desaparecia. Linha de base a 26 ago 2026, 28 dias:
   // 1280 impressoes, 21 cliques, CTR 1,6%, posicao media 7,8. Medir a 30 dias.
+  //
+  // 4 dez 2026: com o titulo "Acordar as 4 da manha na perimenopausa: porque",
+  // 28 dias deram 1022 impressoes, 4 cliques, CTR 0,39%, posicao media 8,0. A
+  // posicao manteve-se e o CTR caiu. As consultas visiveis ("acordar sempre as
+  // 4 da manha", "significado de acordar as 4 da manha") nao falam em
+  // perimenopausa, por isso o titulo passa a comecar pela consulta e a
+  // perimenopausa fica na descricao. Nao prova que a causa foi o titulo: os
+  // resultados do Google tambem podem ter mudado. Medir a 14 e a 28 dias.
   const SEO_TITLE_CURTO = BLOG_SEO.titulos;
 
   // Meta description por slug quando o post nao tem excerto no Sanity. Cada
