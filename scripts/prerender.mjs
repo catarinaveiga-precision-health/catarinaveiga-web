@@ -1,3 +1,4 @@
+import { pathToFileURL } from "url";
 /**
  * Post-build pre-rendering script.
  *
@@ -14,13 +15,23 @@
  * Usage:  node scripts/prerender.mjs   (runs automatically after vite build)
  */
 
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from "fs";
+import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from "fs";
 import { dirname, join } from "path";
 import { fileURLToPath } from "url";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DIST = join(__dirname, "..", "dist");
 const TEMPLATE = readFileSync(join(DIST, "index.html"), "utf-8");
+
+// Pagina da consulta inicial desenhada no build (ver src/ssr/consulta-inicial.tsx).
+// Se o build SSR faltar, a pagina fica como antes (texto simples ate o React carregar).
+let CONSULTA_SSR = null;
+try {
+  const ssr = join(process.cwd(), "dist-ssr", "consulta-inicial.js");
+  if (existsSync(ssr)) CONSULTA_SSR = (await import(pathToFileURL(ssr).href)).render();
+} catch (e) {
+  console.warn("Aviso: consulta-inicial sem pre-render completo:", e.message);
+}
 
 // ── Sanity config ─────────────────────────────────────────────────
 const SANITY_PROJECT_ID = process.env.SANITY_PROJECT_ID || "3zvde3ro";
@@ -260,7 +271,7 @@ const comparacaoHtml =
     .join("")}</ol>` +
   `<p style="margin-top:24px;line-height:1.6"><a href="/medicina-funcional" style="color:#4A5957">O que é a medicina funcional</a> · <a href="/metodo" style="color:#4A5957">O método</a> · <a href="/consulta-inicial" style="color:#4A5957">Marcar consulta</a></p>`;
 const testemunhosHtml =
-  `<p style="color:#666;font-size:1.1rem;line-height:1.6">Avaliacoes publicadas no perfil Google da consulta (media ${testemunhosData.avaliacaoGlobal.media} em ${testemunhosData.avaliacaoGlobal.total} avaliacoes), reproduzidas sem alteracoes. Algumas descrevem melhorias concretas em situacoes clinicas especificas: sao a experiencia de cada uma, nao uma previsao do que acontece a outra pessoa, e nada aqui substitui avaliacao medica.</p>` +
+  `<p style="color:#666;font-size:1.1rem;line-height:1.6">Avaliacoes publicadas no perfil Google da consulta (media ${testemunhosData.avaliacaoGlobal.media} em ${testemunhosData.avaliacaoGlobal.total} avaliacoes), reproduzidas sem alteracoes.</p>` +
   testemunhosData.testemunhos
     .map(
       (t) =>
@@ -1051,10 +1062,28 @@ function generatePage({ path, title, description, h1, intro, ogImage, bodyHtml, 
     html = html.replace(/\s*<!-- Fotografia da home:[\s\S]*?data-preload-home[\s\S]*?\/>/, "");
   }
 
+  // Consulta inicial chega ja montada (04/12/2026): o HTML da pagina real,
+  // desenhado no build a partir do proprio codigo, com o CSS dela. O telemovel
+  // mostra-a logo; o React depois substitui-a pela mesma pagina.
+  let rootHtml = staticContent;
+  if (path === "/consulta-inicial" && CONSULTA_SSR) {
+    rootHtml = CONSULTA_SSR.html;
+    const css = readdirSync(join(DIST, "assets")).find((f) => /^ConsultaInicial-[\w-]+\.css$/.test(f));
+    const fonte = (CONSULTA_SSR.head.match(/href="([^"]+)"/) || [])[1];
+    const heroi = (rootHtml.match(/<img[^>]*srcSet="([^"]+)"[^>]*src="([^"]+)"|<img[^>]*src="([^"]+)"[^>]*srcSet="([^"]+)"/) || []);
+    const src = heroi[2] || heroi[3];
+    const srcset = heroi[1] || heroi[4];
+    let extra = "";
+    if (src) extra += `  <link rel="preload" as="image" href="${src}"${srcset ? ` imagesrcset="${srcset}" imagesizes="(max-width: 767px) calc(100vw - 48px), 560px"` : ""} fetchpriority="high" />\n`;
+    if (css) extra += `  <link rel="stylesheet" crossorigin href="/assets/${css}" />\n`;
+    if (fonte) extra += `  <link rel="stylesheet" href="${fonte}" media="print" onload="this.media='all'" />\n`;
+    html = html.replace("</head>", `${extra}  </head>`);
+  }
+
   // Inject static content into #root
   html = html.replace(
     '<div id="root"></div>',
-    `<div id="root">${staticContent}</div>`
+    `<div id="root">${rootHtml}</div>`
   );
 
   return html;

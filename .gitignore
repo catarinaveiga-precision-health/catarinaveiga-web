@@ -29,3 +29,6 @@ dist-ssr
 .env
 .env.*
 !.env.example
+
+# Build SSR da consulta inicial (gerado no build)
+dist-ssr

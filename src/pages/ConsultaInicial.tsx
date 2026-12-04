@@ -2,6 +2,7 @@ import { Helmet } from "react-helmet-async";
 import "@/styles/consulta.css";
 
 import heroPortrait from "@/assets/catarina-hero.webp";
+import heroPortrait600 from "@/assets/catarina-hero-600.webp";
 import bandPhoto from "@/assets/en-consult-notes.webp";
 import signPortrait from "@/assets/catarina-sobre-portrait.jpg";
 
@@ -166,11 +167,13 @@ const ConsultaInicial = () => (
         <div className="hero-fig">
           <img
             src={heroPortrait}
+            srcSet={`${heroPortrait600} 600w, ${heroPortrait} 800w`}
+            sizes="(max-width: 767px) calc(100vw - 48px), 560px"
             alt="Catarina Veiga, especialista em medicina funcional integrativa"
             width={800}
             height={1000}
             loading="eager"
-            fetchPriority="high"
+            {...{ fetchpriority: "high" }}
           />
           <div className="badge">
             <span className="n">90</span>
