@@ -1,8 +1,7 @@
 import { Helmet } from "react-helmet-async";
 import blogTiroide from "@/assets/blog-tiroide.jpg";
 import catarinaAbout from "@/assets/catarina-about.jpeg";
-
-const capaGuia = "/guia/mockup-capa.jpg";
+import capaGuia from "@/assets/guia-capa.jpg";
 
 /* Página de links para a bio do Instagram (substitui um Linktree).
    Referência visual aprovada (06/09): estilo Linktree premium, botões
@@ -11,6 +10,11 @@ const capaGuia = "/guia/mockup-capa.jpg";
    mobile. UTM embutido em cada destino para atribuição instagram/bio. */
 
 const UTM = "?utm_source=instagram&utm_medium=bio";
+
+// Marcação direta no Acuity (antes passava pela /consulta-inicial: 2 cliques).
+// utm_content=links é o que o evento marcar_consulta lê como origem.
+const MARCAR_URL =
+  "https://catarinaveigaagendamento.as.me/?utm_source=instagram&utm_medium=bio&utm_campaign=consulta-inicial&utm_content=links";
 
 const LINKS: { title: string; href: string; img?: string; primary?: boolean }[] = [
   {
@@ -35,7 +39,7 @@ const LINKS: { title: string; href: string; img?: string; primary?: boolean }[] 
   },
   {
     title: "Marcar consulta",
-    href: `/consulta-inicial${UTM}`,
+    href: MARCAR_URL,
     img: "/catarina-hero-recorte.webp",
   },
   {
@@ -110,7 +114,7 @@ const Links = () => (
             <a
               key={l.href}
               href={l.href}
-              {...(l.href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}
+              {...(l.href.startsWith("http") && l.href !== MARCAR_URL ? { target: "_blank", rel: "noopener" } : {})}
               className="relative flex items-center transition-transform duration-150 active:scale-[0.985]"
               style={{
                 background: l.primary ? "#16352C" : "#FFFFFF",

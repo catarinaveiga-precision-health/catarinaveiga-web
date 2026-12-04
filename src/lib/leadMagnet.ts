@@ -1,5 +1,6 @@
 import { supabase } from "@/integrations/supabase/client";
 import { notificarLead } from "@/lib/notificarLead";
+import { track } from "@/lib/analytics";
 
 /* ─────────────────────────────────────────────────────────────────
    Lead magnet · Guia "Tens fome pouco depois de comer?"
@@ -64,6 +65,7 @@ export async function submitGuiaSaciedade(
   }
 
   markDone();
+  track("guia_lead", { guia: "saciedade", origem });
   return { ok: true };
 }
 
@@ -145,5 +147,8 @@ export async function submitGuiaSono(
     return { ok: false, error: "Erro ao guardar. Tenta novamente." };
   }
 
+  // Quem já recebeu um guia não volta a ver o popup nem a barra.
+  markDone();
+  track("guia_lead", { guia: "sono", origem });
   return { ok: true };
 }

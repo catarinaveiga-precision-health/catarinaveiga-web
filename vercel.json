@@ -69,6 +69,11 @@
       "permanent": true
     },
     {
+      "source": "/en",
+      "destination": "/english-consultations",
+      "permanent": true
+    },
+    {
       "source": "/nsdr-descanso-profundo-sem-dormir-para-melhorar-saude-e-produtividade",
       "destination": "/blog/nervo-vago-como-ativar-mulher",
       "permanent": true

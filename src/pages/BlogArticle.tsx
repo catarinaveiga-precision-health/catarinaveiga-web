@@ -19,6 +19,9 @@ import type { PortableTextComponents } from "@portabletext/react";
 import { Helmet } from "react-helmet-async";
 import { extractFaqFromBody, buildFaqJsonLd } from "@/lib/extractFaqFromBody";
 import avisosSoLeitores from "@/data/avisos-so-leitores.json";
+import { track } from "@/lib/analytics";
+import { acuityUrl } from "@/lib/acuity";
+import { StickyMobileCTA } from "@/components/v2/layout/StickyMobileCTA";
 import ligacoesCorrigidas from "@/data/ligacoes-corrigidas.json";
 
 // Ligações internas escritas no corpo dos artigos (Sanity): passam a relativas
@@ -148,6 +151,7 @@ const BlogArticle = () => {
         .from("newsletter_subscribers")
         .insert({ email: email.trim(), source: "blog-article" });
       if (error) throw error;
+      track("newsletter_subscricao", { origem: "artigo" });
       toast.success(lang === "pt" ? "Subscrito com sucesso!" : "Subscribed successfully!");
       setEmail("");
     } catch {
@@ -192,11 +196,14 @@ const BlogArticle = () => {
   const title = post.title;
   const excerpt = post.excerpt;
   const coverUrl = post.mainImage?.asset?.url;
-  const date = new Date(post.publishedAt).toLocaleDateString(lang === "pt" ? "pt-PT" : "en-GB", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  });
+  // Sem publishedAt no Sanity, new Date(null) dava "1 de janeiro de 1970".
+  const date = post.publishedAt
+    ? new Date(post.publishedAt).toLocaleDateString(lang === "pt" ? "pt-PT" : "en-GB", {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+      })
+    : null;
 
   const relatedPosts = allPosts?.filter((p) => p.slug.current !== post.slug.current).slice(0, 3) ?? [];
 
@@ -258,10 +265,10 @@ const BlogArticle = () => {
           </Link>
 
           <div className="flex items-center gap-3 mb-6">
-            <time className="text-v2-ink-mute text-sm font-sans">{date}</time>
+            {date && <time className="text-v2-ink-mute text-sm font-sans">{date}</time>}
             {post.category && (
               <>
-                <span className="text-v2-ink-mute">·</span>
+                {date && <span className="text-v2-ink-mute">·</span>}
                 <span className="text-v2-golden text-sm font-sans">{post.category}</span>
               </>
             )}
@@ -374,6 +381,38 @@ const BlogArticle = () => {
           </Link>
         )}
 
+        {/* Consulta · bloco de marcação no fim do artigo (2026-12-04). Até aqui
+            o único caminho para a consulta era o último link do "Ler a
+            seguir". Só para quem lê: não entra no HTML estático. */}
+        {lang === "pt" && (
+          <aside className="mb-16 rounded-2xl bg-v2-moss text-v2-paper p-8 md:p-12 text-center">
+            <p className="font-sans text-[12px] uppercase tracking-[0.18em] text-v2-paper/70">
+              Consulta inicial · 90 minutos · online
+            </p>
+            <p className="mt-4 font-serif text-2xl md:text-3xl leading-[1.25] max-w-[24ch] mx-auto">
+              Reconheces-te no que acabaste de ler?
+            </p>
+            <p className="mt-4 font-sans text-sm md:text-base text-v2-paper/80 leading-[1.6] max-w-[46ch] mx-auto">
+              Na consulta inicial leio a tua história e as tuas análises em conjunto,
+              para perceber o que se passa no teu caso e o que fazer a seguir.
+            </p>
+            <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+              <a
+                href={acuityUrl("artigo-fecho")}
+                className="inline-flex items-center justify-center font-sans text-sm uppercase tracking-[0.12em] bg-v2-paper text-v2-ink hover:bg-white px-8 py-4 transition-colors"
+              >
+                Marcar consulta
+              </a>
+              <Link
+                to="/avaliacao"
+                className="font-sans text-sm text-v2-paper underline underline-offset-4 decoration-v2-paper/40 hover:decoration-v2-paper transition-colors"
+              >
+                Ou começa pela autoavaliação gratuita
+              </Link>
+            </div>
+          </aside>
+        )}
+
         {/* Ler a seguir · a página do tema e a consulta (2026-10-14). O mesmo
             mapa (src/data/blog-ler-a-seguir.json) entra no HTML estático. */}
         {lang === "pt" && (
@@ -456,13 +495,15 @@ const BlogArticle = () => {
                     <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
                     <div className="absolute inset-0 p-6 md:p-8 flex flex-col justify-between">
                       <div className="flex justify-end">
-                        <span className="px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-xs font-sans text-white border border-white/30">
-                          {new Date(rp.publishedAt).toLocaleDateString(lang === "pt" ? "pt-PT" : "en-GB", {
-                            year: "numeric",
-                            month: "short",
-                            day: "numeric",
-                          })}
-                        </span>
+                        {rp.publishedAt && (
+                          <span className="px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-xs font-sans text-white border border-white/30">
+                            {new Date(rp.publishedAt).toLocaleDateString(lang === "pt" ? "pt-PT" : "en-GB", {
+                              year: "numeric",
+                              month: "short",
+                              day: "numeric",
+                            })}
+                          </span>
+                        )}
                       </div>
                       <div className="flex items-end justify-between gap-4">
                         <h3 className="text-white text-lg md:text-xl font-serif leading-snug flex-1">
@@ -483,6 +524,7 @@ const BlogArticle = () => {
 
       <LegalBand />
       <FooterV2 />
+      {lang === "pt" && <StickyMobileCTA />}
     </div>
   );
 };

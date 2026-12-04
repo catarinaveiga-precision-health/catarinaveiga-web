@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
-import { openAcuity } from "@/hooks/useAcuityModal";
+import { acuityUrl } from "@/lib/acuity";
 import logoIcon from "@/assets/logo-icon.png";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { NavLink } from "@/components/NavLink";
@@ -92,12 +92,12 @@ const Navbar = () => {
         <div className="hidden lg:flex items-center gap-5 shrink-0">
           <LanguageToggle />
           <Button
+            asChild
             variant="hero"
             size="sm"
-            onClick={openAcuity}
             className="text-[11px] tracking-[0.08em] uppercase"
           >
-            {t("nav.cta")}
+            <a href={acuityUrl("menu")}>{t("nav.cta")}</a>
           </Button>
         </div>
 
@@ -131,12 +131,8 @@ const Navbar = () => {
               </NavLink>
             ))}
           </div>
-          <Button
-            variant="hero"
-            className="w-full mt-6"
-            onClick={() => { setMobileOpen(false); openAcuity(); }}
-          >
-            {t("nav.cta")}
+          <Button asChild variant="hero" className="w-full mt-6">
+            <a href={acuityUrl("menu")} onClick={() => setMobileOpen(false)}>{t("nav.cta")}</a>
           </Button>
         </div>
       )}

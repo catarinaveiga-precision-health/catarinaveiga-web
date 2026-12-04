@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { CheckCircle, AlertCircle, ArrowRight, ArrowLeft, ChevronDown, Download, BookOpen } from "lucide-react";
 import { BIOMARKER_REFERENCES } from "@/data/biomarkerReferences";
 import { Button } from "@/components/ui/button";
@@ -735,6 +735,7 @@ const BiomarkerRefs = ({ refs }: { refs: { authors: string; journal: string; yea
 
 const Avaliacao = () => {
   const [step, setStep] = useState(0);
+  const inicioNotificado = useRef(false);
   const [form, setForm] = useState<FormState>(initialForm);
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
@@ -914,6 +915,21 @@ const Avaliacao = () => {
           } : undefined,
         },
       }).catch((err) => console.error('Email send error:', err));
+    }
+
+    // Passo 2 = nome, email e consentimento. Avisar já (folha + email para
+    // info@), para o contacto não se perder se a pessoa desistir nos passos
+    // das análises. Não grava na base de dados nem dispara emails automáticos:
+    // isso continua a acontecer só no fim, com a leitura completa.
+    if (step === 2 && !inicioNotificado.current) {
+      inicioNotificado.current = true;
+      notificarLead({
+        nome: form.nome.trim(),
+        email: form.email.trim(),
+        origem: "autoavaliacao (iniciada)",
+        notas: "Deixou o contacto no passo 2. Se concluir, chega um segundo aviso com a leitura.",
+      });
+      track("autoavaliacao_iniciada");
     }
 
     setStep((s) => Math.min(s + 1, 7));

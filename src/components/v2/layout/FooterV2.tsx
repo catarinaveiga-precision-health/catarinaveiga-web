@@ -3,12 +3,39 @@ import { Link } from "react-router-dom";
 import { Container } from "../ui/Container";
 import { ButtonV2 } from "../ui/ButtonV2";
 import navegacao from "@/data/navegacao-rodape.json";
+import { supabase } from "@/integrations/supabase/client";
+import { track } from "@/lib/analytics";
 
 // Fonte única partilhada com o scripts/prerender.mjs (HTML estático).
 const navItems: { label: string; href: string }[] = navegacao.itens;
 
 export const FooterV2 = () => {
   const [email, setEmail] = useState("");
+  const [estado, setEstado] = useState<"idle" | "a-enviar" | "ok" | "erro">("idle");
+
+  // Mesma tabela e mesmo formato do formulário dos artigos do blog. Até
+  // 2026-12-04 este formulário não guardava nada.
+  const subscrever = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const limpo = email.trim();
+    if (!limpo || estado === "a-enviar") return;
+    setEstado("a-enviar");
+    const { error } = await supabase
+      .from("newsletter_subscribers")
+      .insert({ email: limpo, source: "rodape" });
+    if (error) {
+      // 23505 = email já subscrito: para quem subscreve, é sucesso.
+      if ((error as { code?: string }).code !== "23505") {
+        console.error("newsletter rodape", error);
+        setEstado("erro");
+        return;
+      }
+    } else {
+      track("newsletter_subscricao", { origem: "rodape" });
+    }
+    setEmail("");
+    setEstado("ok");
+  };
 
   return (
     <footer className="bg-v2-paper border-t border-v2-paper-line">
@@ -127,13 +154,7 @@ export const FooterV2 = () => {
               <br />
               Sem promoção. Sem spam.
             </p>
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                // hook posterior
-              }}
-              className="space-y-3"
-            >
+            <form onSubmit={subscrever} className="space-y-3">
               <input
                 type="email"
                 value={email}
@@ -143,8 +164,12 @@ export const FooterV2 = () => {
                 className="w-full bg-transparent border-b border-v2-paper-line py-3 font-sans text-body-sm-v2 text-v2-ink placeholder:text-v2-ink-mute/50 focus:outline-none focus:border-v2-sage transition-colors"
               />
               <ButtonV2 variant="ghost" size="default">
-                Subscrever
+                {estado === "a-enviar" ? "A enviar…" : "Subscrever"}
               </ButtonV2>
+              <p aria-live="polite" className="font-sans text-body-sm-v2 text-v2-ink-mute min-h-[1.5em]">
+                {estado === "ok" && "Subscrição feita. Obrigada."}
+                {estado === "erro" && "Não foi possível subscrever. Tenta outra vez."}
+              </p>
             </form>
           </div>
         </div>

@@ -9,7 +9,7 @@ const HIDE_KEY = "lm_guia_topbar_hidden";
 
 // Páginas clínicas de marcador onde a oferta da fome é desalinhada: a oferta
 // certa lá é a própria avaliação, que a página já tem como CTA.
-const SEM_TOPBAR = ["/ferritina-baixa-sintomas"];
+const SEM_TOPBAR = ["/ferritina-baixa-sintomas", "/avaliacao", "/english-consultations"];
 
 export const LeadMagnetTopBar = () => {
   const location = useLocation();

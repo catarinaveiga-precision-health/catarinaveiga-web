@@ -1,3 +1,4 @@
+import { acuityUrl } from "@/lib/acuity";
 import { Helmet } from "react-helmet-async";
 import { useFadeUp } from "@/hooks/useFadeUp";
 import { Button } from "@/components/ui/button";
@@ -14,7 +15,7 @@ import LegalBand from "@/components/LegalBand";
 import MobileCTA from "@/components/MobileCTA";
 import catarinaPhoto from "@/assets/catarina-sobre-portrait.jpg";
 
-const ACUITY_URL = "https://catarinaveigaagendamento.as.me/";
+const ACUITY_URL = acuityUrl("aletheia");
 
 /* ── I — HERO ── */
 const HeroSection = () => {

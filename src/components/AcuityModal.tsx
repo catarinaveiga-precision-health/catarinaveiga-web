@@ -1,12 +1,13 @@
 import { useEffect } from "react";
 import { X } from "lucide-react";
+import { acuityUrl } from "@/lib/acuity";
 
 interface AcuityModalProps {
   open: boolean;
   onClose: () => void;
 }
 
-const ACUITY_URL = "https://catarinaveigaagendamento.as.me/";
+const ACUITY_URL = acuityUrl("modal");
 
 const AcuityModal = ({ open, onClose }: AcuityModalProps) => {
   useEffect(() => {

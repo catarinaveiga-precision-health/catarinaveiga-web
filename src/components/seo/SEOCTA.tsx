@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { useFadeUp } from "@/hooks/useFadeUp";
+import { acuityUrl } from "@/lib/acuity";
 
 interface SEOCTAProps {
   title: string;
@@ -37,6 +38,17 @@ const SEOCTA = ({
         {note && (
           <p className="font-sans text-white/30 text-xs mt-6">{note}</p>
         )}
+        {/* Caminho direto para a marcação: até aqui as páginas de tema só
+            levavam à autoavaliação. */}
+        <p className="font-sans text-white/60 text-sm mt-10">
+          Preferes falar comigo já?{" "}
+          <a
+            href={acuityUrl("tema-fecho")}
+            className="text-white underline underline-offset-4 decoration-white/40 hover:decoration-white transition-colors"
+          >
+            Marcar consulta inicial
+          </a>
+        </p>
       </div>
     </section>
   );

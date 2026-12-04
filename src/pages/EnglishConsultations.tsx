@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { acuityUrl } from "@/lib/acuity";
 import { Helmet } from "react-helmet-async";
 import { useFadeUp } from "@/hooks/useFadeUp";
 import { Separator } from "@/components/ui/separator";
@@ -9,7 +10,7 @@ import catarinaPortrait from "@/assets/catarina-sobre-portrait.jpg";
 import notesImage from "@/assets/en-consult-notes.webp";
 import deskImage from "@/assets/en-consult-desk.webp";
 
-const BOOKING_URL = "https://catarinaveigaagendamento.as.me/";
+const BOOKING_URL = acuityUrl("english-consultations");
 
 const BookButton = ({ label = "Book a consultation", light = false }: { label?: string; light?: boolean }) => (
   <a
