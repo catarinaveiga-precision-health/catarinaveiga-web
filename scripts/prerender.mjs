@@ -115,6 +115,24 @@ function semAvisosLeitores(plain) {
   return t === plain ? null : t.trim();
 }
 
+// ── Ligacoes internas dos artigos ─────────────────────────────────
+// O corpo dos artigos (Sanity) tem ligacoes para o dominio sem www e para
+// enderecos antigos. Aqui passam a relativas e ao endereco final (mesmo mapa
+// que o BlogArticle.tsx), para nao haver 404 nem saltos de redirecionamento.
+const LIGACOES_CORRIGIDAS = JSON.parse(
+  readFileSync(new URL("../src/data/ligacoes-corrigidas.json", import.meta.url), "utf-8")
+).mapa;
+function normalizarHref(href) {
+  let h = String(href || "").trim();
+  h = h.replace(/^https?:\/\/(www\.)?catarinaveiga\.com(?=\/|$)/i, "") || (h ? "/" : h);
+  if (h.startsWith("/")) {
+    const [caminho, resto = ""] = h.split(/(?=[?#])/, 2);
+    const limpo = caminho.length > 1 ? caminho.replace(/\/$/, "") : caminho;
+    h = (LIGACOES_CORRIGIDAS[limpo] || limpo) + resto;
+  }
+  return h;
+}
+
 // ── Portable Text to HTML converter (simplified for crawlers) ─────
 function portableTextToHtml(blocks) {
   if (!blocks || !Array.isArray(blocks)) return "";
@@ -151,7 +169,7 @@ function portableTextToHtml(blocks) {
               if (mark === "strong") t = `<strong>${t}</strong>`;
               else if (mark === "em") t = `<em>${t}</em>`;
               else if (defs[mark] && defs[mark]._type === "link" && defs[mark].href)
-                t = `<a href="${escapeHtml(defs[mark].href)}">${t}</a>`;
+                t = `<a href="${escapeHtml(normalizarHref(defs[mark].href))}">${t}</a>`;
             }
           }
           return t;
@@ -173,7 +191,8 @@ function portableTextToHtml(blocks) {
 
       switch (block.style) {
         case "h1":
-          out.push(`<h1>${text}</h1>`);
+          // O h1 da pagina e o titulo do artigo: um h1 no corpo passa a h2.
+          out.push(`<h2>${text}</h2>`);
           break;
         case "h2":
           out.push(`<h2>${text}</h2>`);
@@ -271,11 +290,11 @@ const comparacaoHtml =
     .join("")}</ol>` +
   `<p style="margin-top:24px;line-height:1.6"><a href="/medicina-funcional" style="color:#4A5957">O que é a medicina funcional</a> · <a href="/metodo" style="color:#4A5957">O método</a> · <a href="/consulta-inicial" style="color:#4A5957">Marcar consulta</a></p>`;
 const testemunhosHtml =
-  `<p style="color:#666;font-size:1.1rem;line-height:1.6">Avaliacoes publicadas no perfil Google da consulta (media ${testemunhosData.avaliacaoGlobal.media} em ${testemunhosData.avaliacaoGlobal.total} avaliacoes), reproduzidas sem alteracoes.</p>` +
+  `<p style="color:#666;font-size:1.1rem;line-height:1.6">Avaliações publicadas no perfil Google da consulta (média ${testemunhosData.avaliacaoGlobal.media} em ${testemunhosData.avaliacaoGlobal.total} avaliações), reproduzidas sem alterações.</p>` +
   testemunhosData.testemunhos
     .map(
       (t) =>
-        `<figure style="margin:32px 0;border-left:2px solid #e8e2d9;padding-left:20px"><blockquote style="color:#444;line-height:1.8;margin:0">${escapeHtml(t.texto)}</blockquote><figcaption style="margin-top:10px;color:#888;font-size:0.9rem">${escapeHtml(t.autor)}, avaliacao no Google</figcaption></figure>`
+        `<figure style="margin:32px 0;border-left:2px solid #e8e2d9;padding-left:20px"><blockquote style="color:#444;line-height:1.8;margin:0">${escapeHtml(t.texto)}</blockquote><figcaption style="margin-top:10px;color:#888;font-size:0.9rem">${escapeHtml(t.autor)}, avaliação no Google</figcaption></figure>`
     )
     .join("");
 
@@ -610,10 +629,10 @@ const pages = [
     path: "/testemunhos",
     title: "Testemunhos: o que dizem as pacientes | Catarina Veiga",
     description:
-      "Avaliacoes reais de mulheres acompanhadas em medicina funcional integrativa. Fadiga, sono, hormonas e exames normais: o que mudou, por palavras delas.",
-    h1: "O que dizem as mulheres que ja passaram por aqui",
+      "Avaliações reais de mulheres acompanhadas em medicina funcional integrativa. Fadiga, sono, hormonas e exames normais: o que mudou, por palavras delas.",
+    h1: "O que dizem as mulheres que já passaram por aqui",
     intro:
-      "Avaliacoes reais, publicadas no Google, reproduzidas aqui sem alteracoes. A maioria descreve a mesma coisa: anos a ouvir que estava tudo normal, ate alguem olhar para o conjunto.",
+      "Avaliações reais, publicadas no Google, reproduzidas aqui sem alterações. A maioria descreve a mesma coisa: anos a ouvir que estava tudo normal, até alguém olhar para o conjunto.",
     extraHtml: testemunhosHtml,
   },
   {
@@ -789,10 +808,12 @@ const pages = [
   },
   {
     path: "/recursos",
-    title: "Recursos · Catarina Veiga · Saúde Feminina",
+    // Titulo, descricao e h1 iguais aos da pagina React (src/pages/Recursos.tsx):
+    // antes o HTML estatico dizia uma coisa e a pagina montada outra.
+    title: "Compreender as Tuas Análises e Sintomas | Catarina Veiga — Medicina Funcional",
     description:
-      "Ferramentas e recursos gratuitos de saúde hormonal feminina. Avaliação funcional de exames, guias e artigos especializados.",
-    h1: "Recursos de Saúde Hormonal Feminina",
+      "Artigos educativos sobre biomarcadores como ferritina, TSH, insulina e vitamina D. Descobre porque podes ter sintomas mesmo com análises normais. Biblioteca curada de medicina funcional.",
+    h1: "Compreender as Tuas Análises e Sintomas",
     intro:
       "Ferramentas e recursos gratuitos para compreenderes melhor a tua saúde hormonal.",
   },
@@ -844,6 +865,7 @@ const pages = [
     h1: "You've been told everything looks normal. So why don't you feel normal?",
     intro:
       "English-speaking consultations for women with persistent symptoms despite normal blood tests. Fatigue, poor sleep, anxiety, brain fog, perimenopause. Online worldwide or in-person in Parede, Cascais.",
+    lang: "en",
   },
   // Páginas legais (obrigatório RGPD: têm de responder 200)
   {
@@ -889,6 +911,20 @@ const pages = [
   },
 ];
 
+// ── Navegacao no HTML estatico ───────────────────────────────────
+// As mesmas ligacoes do rodape (src/data/navegacao-rodape.json, lido tambem
+// pelo FooterV2.tsx). Sem isto o HTML estatico nao tinha ligacoes internas:
+// um rastreador que nao execute JavaScript so chegava as paginas pelo sitemap.
+const NAV_RODAPE = JSON.parse(
+  readFileSync(new URL("../src/data/navegacao-rodape.json", import.meta.url), "utf-8")
+).itens;
+const navEstaticaHtml = (path) =>
+  `<nav aria-label="Navegação" style="margin-top:32px;line-height:1.9;font-size:0.95rem">${NAV_RODAPE.filter(
+    (n) => n.href !== path
+  )
+    .map((n) => `<a href="${n.href}" style="color:#4A5957">${escapeHtml(n.label)}</a>`)
+    .join(" · ")}</nav>`;
+
 // ── Helper: generate the HTML for one route ──────────────────────
 const OG_IMAGE_DEFAULT = "https://www.catarinaveiga.com/og-default.jpg";
 
@@ -914,7 +950,7 @@ function loadBody(path, intro) {
   return html;
 }
 
-function generatePage({ path, title, description, h1, intro, ogImage, bodyHtml, noindex, article, faq, extraHtml, jsonLd }) {
+function generatePage({ path, title, description, h1, intro, ogImage, bodyHtml, noindex, article, faq, extraHtml, jsonLd, lang }) {
   const snapshot = loadBody(path, intro);
   if (snapshot && countWords(snapshot) > countWords(extraHtml)) extraHtml = snapshot;
 
@@ -928,7 +964,7 @@ function generatePage({ path, title, description, h1, intro, ogImage, bodyHtml, 
   let staticContent;
   if (bodyHtml) {
     // Full article content for blog posts
-    staticContent = `<article style="max-width:720px;margin:80px auto;padding:0 24px;font-family:system-ui,sans-serif"><h1 style="font-size:2rem;line-height:1.2;margin-bottom:16px">${escapeHtml(h1)}</h1>${bodyHtml}<p style="margin-top:24px"><a href="/" style="color:#8b7355">catarinaveiga.com</a></p></article>`;
+    staticContent = `<article style="max-width:720px;margin:80px auto;padding:0 24px;font-family:system-ui,sans-serif"><h1 style="font-size:2rem;line-height:1.2;margin-bottom:16px">${escapeHtml(h1)}</h1>${bodyHtml}${navEstaticaHtml(path)}</article>`;
   } else {
     // Minimal content for static pages. O FAQ entra tambem em HTML: o JSON-LD
     // sozinho nao da texto citavel aos crawlers de IA, e o Google espera que o
@@ -942,10 +978,13 @@ function generatePage({ path, title, description, h1, intro, ogImage, bodyHtml, 
             )
             .join("")}</section>`
         : "";
-    staticContent = `<div style="max-width:720px;margin:80px auto;padding:0 24px;font-family:system-ui,sans-serif"><h1 style="font-size:2rem;line-height:1.2;margin-bottom:16px">${escapeHtml(h1)}</h1><p style="color:#666;font-size:1.1rem;line-height:1.6">${escapeHtml(intro)}</p>${extraHtml || ""}${faqHtml}<p style="margin-top:24px"><a href="/" style="color:#8b7355">catarinaveiga.com</a></p></div>`;
+    staticContent = `<div style="max-width:720px;margin:80px auto;padding:0 24px;font-family:system-ui,sans-serif"><h1 style="font-size:2rem;line-height:1.2;margin-bottom:16px">${escapeHtml(h1)}</h1><p style="color:#666;font-size:1.1rem;line-height:1.6">${escapeHtml(intro)}</p>${extraHtml || ""}${faqHtml}${navEstaticaHtml(path)}</div>`;
   }
 
   let html = TEMPLATE;
+
+  // Lingua da pagina (so a /english-consultations nao e em portugues)
+  if (lang) html = html.replace(/<html lang="[^"]*"/, `<html lang="${lang}"`);
 
   // Replace title
   html = html.replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`);
@@ -1178,6 +1217,26 @@ function generateSitemap(staticPages, blogPosts) {
 async function main() {
   let count = 0;
 
+  // 0. Artigos do Sanity primeiro: a pagina /blog precisa da lista para a
+  //    por no HTML estatico (antes so tinha titulo e uma frase, sem nenhuma
+  //    ligacao para os artigos).
+  console.log("⏳ Fetching blog posts from Sanity...");
+  const posts = await fetchSanityPosts();
+  console.log(`  Found ${posts.length} published posts`);
+  const comSlug = posts.filter((p) => p.slug?.current);
+  if (comSlug.length) {
+    const blogPage = pages.find((p) => p.path === "/blog");
+    blogPage.extraHtml = `<ul style="line-height:1.6;padding-left:20px;margin-top:24px">${comSlug
+      .map((p) => {
+        const slug = p.slug.current;
+        const resumo = BLOG_SEO.descricoes[slug] || p.excerpt || "";
+        return `<li style="margin-bottom:14px"><a href="/blog/${slug}" style="color:#4A5957">${escapeHtml(p.title)}</a>${
+          resumo ? `<br><span style="color:#666">${escapeHtml(resumo)}</span>` : ""
+        }</li>`;
+      })
+      .join("")}</ul>`;
+  }
+
   // 1. Pre-render static pages
   for (const page of pages) {
     const html = generatePage(page);
@@ -1212,10 +1271,7 @@ async function main() {
   writeFileSync(join(DIST, "404.html"), notFoundHtml, "utf-8");
   console.log("✓ Generated 404.html (noindex)");
 
-  // 2. Fetch and pre-render blog posts from Sanity
-  console.log("⏳ Fetching blog posts from Sanity...");
-  const posts = await fetchSanityPosts();
-  console.log(`  Found ${posts.length} published posts`);
+  // 2. Pre-render blog posts from Sanity (ja carregados no passo 0)
 
   // Titulos <title> curtos para artigos cujo titulo editorial e longo demais.
   // O Google corta o <title> por volta dos 60 caracteres; o h1 fica intacto,
@@ -1368,7 +1424,7 @@ async function main() {
     // Guia do sono no fim do artigo das 4h, tambem no HTML estatico:
     // a mesma ligacao que o React faz, visivel para crawlers sem JS.
     if (slug === "acordar-as-4-da-manha-perimenopausa") {
-      bodyHtml += `<p style="margin-top:32px;padding:20px;border:1px solid #dfe5e2;border-radius:12px"><strong>Guia gratuito:</strong> tudo o que leste neste artigo, organizado num protocolo de reset circadiano de 4 semanas, com autoavaliacao e tracker. <a href="/guia-sono" style="color:#4A5957">Achas que tens insonia. Nao tens. · Receber o guia</a></p>`;
+      bodyHtml += `<p style="margin-top:32px;padding:20px;border:1px solid #dfe5e2;border-radius:12px"><strong>Guia gratuito:</strong> tudo o que leste neste artigo, organizado num protocolo de reset circadiano de 4 semanas, com autoavaliação e tracker. <a href="/guia-sono" style="color:#4A5957">Achas que tens insónia. Não tens. · Receber o guia</a></p>`;
     }
     const description =
       BLOG_DESC[slug] ||

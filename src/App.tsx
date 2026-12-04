@@ -128,7 +128,7 @@ const App = () => (
             <Route path="/pequenos-almocos-ricos-em-proteina-comeca-o-dia-com-energia-e-saude" element={<Navigate to="/pequenos-almocos-ricos-em-proteina" replace />} />
             <Route path="/pequenos-almocos-ricos-em-proteina-comeca-o-dia-com-energia-e-saude/" element={<Navigate to="/pequenos-almocos-ricos-em-proteina" replace />} />
             <Route path="/10-formas-de-estimular-o-nervo-vago-e-reequilibrar-o-sistema-nervoso" element={<Navigate to="/blog/nervo-vago-como-ativar-mulher" replace />} />
-            <Route path="/adeus-obstipacao-dicas-naturais-para-um-intestino-feliz/" element={<Navigate to="/blog/intestino-preso-causas-hormonais-mulher" replace />} />
+            <Route path="/adeus-obstipacao-dicas-naturais-para-um-intestino-feliz/" element={<Navigate to="/blog/intestino-preso-nao-e-um-problema-de-fibra-e-um-problema-hormonal" replace />} />
             <Route path="/nsdr-descanso-profundo-sem-dormir-para-melhorar-saude-e-produtividade/" element={<Navigate to="/blog/nervo-vago-como-ativar-mulher" replace />} />
             <Route path="*" element={<NotFound />} />
           </Routes>

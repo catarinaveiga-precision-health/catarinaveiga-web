@@ -60,7 +60,12 @@
     },
     {
       "source": "/adeus-obstipacao-dicas-naturais-para-um-intestino-feliz",
-      "destination": "/blog/intestino-preso-causas-hormonais-mulher",
+      "destination": "/blog/intestino-preso-nao-e-um-problema-de-fibra-e-um-problema-hormonal",
+      "permanent": true
+    },
+    {
+      "source": "/blog/intestino-preso-causas-hormonais-mulher",
+      "destination": "/blog/intestino-preso-nao-e-um-problema-de-fibra-e-um-problema-hormonal",
       "permanent": true
     },
     {

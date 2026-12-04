@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import { useFadeUp } from "@/hooks/useFadeUp";
 import { Separator } from "@/components/ui/separator";
@@ -447,7 +448,18 @@ const FinalCta = () => {
 };
 
 /* ── PAGE ── */
-const EnglishConsultations = () => (
+const EnglishConsultations = () => {
+  // A página é em inglês: marcar o documento como tal enquanto está aberta
+  // (o HTML estático já sai com lang="en", ver scripts/prerender.mjs).
+  useEffect(() => {
+    const anterior = document.documentElement.lang;
+    document.documentElement.lang = "en";
+    return () => {
+      document.documentElement.lang = anterior || "pt";
+    };
+  }, []);
+
+  return (
   <>
     <Helmet>
       <title>Women's Health &amp; Perimenopause Support in Portugal | Catarina Veiga</title>
@@ -486,5 +498,6 @@ const EnglishConsultations = () => (
     <FooterV2 />
   </>
 );
+};
 
 export default EnglishConsultations;

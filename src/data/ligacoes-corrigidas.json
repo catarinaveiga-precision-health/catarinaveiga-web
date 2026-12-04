@@ -1,0 +1,7 @@
+{
+  "_nota": "Ligações internas escritas no corpo dos artigos (Sanity) que apontam para endereços antigos (04/12/2026). O BlogArticle.tsx e o scripts/prerender.mjs trocam-nas pelo endereço final, para não haver 404 nem saltos de redirecionamento. Corrigir no Sanity quando possível e apagar daqui.",
+  "mapa": {
+    "/blog/intestino-preso-causas-hormonais-mulher": "/blog/intestino-preso-nao-e-um-problema-de-fibra-e-um-problema-hormonal",
+    "/insulina-jejum": "/insulina-jejum-o-que-significa"
+  }
+}
