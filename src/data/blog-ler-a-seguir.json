@@ -19,7 +19,14 @@
       { "href": "/tsh-normal-mas-com-sintomas", "label": "TSH normal mas com sintomas: o que pedir a seguir" }
     ],
     "progesterona-baixa-sintomas-fase-lutea": [{ "href": "/perimenopausa-sintomas", "label": "Sintomas da perimenopausa: o que muda e porquê" }],
-    "intestino-preso-nao-e-um-problema-de-fibra-e-um-problema-hormonal": [{ "href": "/perimenopausa-sintomas", "label": "Sintomas da perimenopausa: o que muda e porquê" }],
+    "barriga-inchada-fim-do-dia": [
+      { "href": "/blog/intestino-preso-nao-e-um-problema-de-fibra-e-um-problema-hormonal", "label": "Intestino preso não é um problema de fibra: é hormonal" },
+      { "href": "/perimenopausa-sintomas", "label": "Sintomas da perimenopausa: o que muda e porquê" }
+    ],
+    "intestino-preso-nao-e-um-problema-de-fibra-e-um-problema-hormonal": [
+      { "href": "/perimenopausa-sintomas", "label": "Sintomas da perimenopausa: o que muda e porquê" },
+      { "href": "/blog/barriga-inchada-fim-do-dia", "label": "Barriga inchada ao fim do dia: o que pode estar por trás" }
+    ],
     "laxante-natural-imediato": [{ "href": "/perimenopausa-sintomas", "label": "Sintomas da perimenopausa: o que muda e porquê" }],
     "cansaco-em-setembro": [
       { "href": "/fadiga-exames-normais", "label": "Fadiga com exames normais: por onde começar" },

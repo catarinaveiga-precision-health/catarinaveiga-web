@@ -102,6 +102,81 @@ const portableTextComponents: PortableTextComponents = {
     number: ({ children }) => <li>{children}</li>,
   },
   types: {
+    // Blocos especiais criados por script (não pelo editor do Sanity): tabela
+    // de comparação, lista de sinais e fecho com botão de marcação. O HTML
+    // estático (scripts/prerender.mjs) desenha os mesmos três blocos.
+    tabela: ({ value }) => {
+      const colunas: string[] = value?.colunas || [];
+      const linhas: { _key?: string; celulas?: string[] }[] = value?.linhas || [];
+      if (!colunas.length || !linhas.length) return null;
+      return (
+        <figure className="my-10 overflow-x-auto">
+          {value.titulo && (
+            <figcaption className="font-serif text-xl text-v2-ink mb-4">{value.titulo}</figcaption>
+          )}
+          <table className="w-full text-left text-[15px] border-collapse">
+            <thead>
+              <tr>
+                {colunas.map((c, i) => (
+                  <th key={i} className="py-3 px-3 border-b-2 border-v2-golden/60 font-sans font-semibold text-v2-ink align-bottom">
+                    {c}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {linhas.map((l, i) => (
+                <tr key={l._key || i} className="border-b border-v2-ink/10">
+                  {(l.celulas || []).map((c, j) => (
+                    <td key={j} className={`py-3 px-3 align-top ${j === 0 ? "font-semibold text-v2-ink" : ""}`}>
+                      {c}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </figure>
+      );
+    },
+    listaSinais: ({ value }) => {
+      const itens: string[] = value?.itens || [];
+      if (!itens.length) return null;
+      return (
+        <aside className="my-10 rounded-2xl bg-v2-paper-deep ring-1 ring-v2-sage/25 p-6 md:p-8">
+          {value.titulo && <p className="font-serif text-xl text-v2-ink mb-5">{value.titulo}</p>}
+          <ul className="space-y-3">
+            {itens.map((t, i) => (
+              <li key={i} className="flex gap-3">
+                <span aria-hidden="true" className="mt-[2px] text-v2-golden">✓</span>
+                <span>{t}</span>
+              </li>
+            ))}
+          </ul>
+          {value.nota && <p className="mt-5 text-[15px] text-v2-ink/80">{value.nota}</p>}
+        </aside>
+      );
+    },
+    fechoConsulta: ({ value }) => (
+      <aside className="my-12 rounded-2xl bg-v2-ink text-white p-8 md:p-10 text-center">
+        {value?.titulo && <p className="font-serif text-2xl md:text-3xl leading-snug mb-4">{value.titulo}</p>}
+        {value?.texto && <p className="text-white/75 mb-8 max-w-xl mx-auto">{value.texto}</p>}
+        <a
+          href={acuityUrl(value?.origem || "artigo-fecho")}
+          className="inline-block bg-white text-v2-ink font-sans text-sm tracking-wide px-10 py-4 rounded-sm hover:bg-white/90 transition-colors"
+        >
+          {value?.botao || "Marcar consulta"}
+        </a>
+        {value?.alternativa && value?.alternativaHref && (
+          <p className="mt-6 text-sm text-white/70">
+            {value.alternativa}{" "}
+            <Link to={value.alternativaHref} className="underline underline-offset-4 text-white">
+              {value.alternativaTexto || "Saber mais"}
+            </Link>
+          </p>
+        )}
+      </aside>
+    ),
     image: ({ value }) => {
       if (!value?.asset?.url) return null;
       return (

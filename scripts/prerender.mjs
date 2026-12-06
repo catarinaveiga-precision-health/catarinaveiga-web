@@ -213,6 +213,36 @@ function portableTextToHtml(blocks) {
     }
 
     closeList();
+    // Blocos especiais (ver src/pages/BlogArticle.tsx): o mesmo conteúdo em
+    // HTML simples, para os rastreadores lerem a tabela, a lista e o fecho.
+    if (block._type === "tabela" && block.colunas?.length && block.linhas?.length) {
+      const cab = block.colunas.map((c) => `<th>${escapeHtml(c)}</th>`).join("");
+      const corpo = block.linhas
+        .map((l) => `<tr>${(l.celulas || []).map((c) => `<td>${escapeHtml(c)}</td>`).join("")}</tr>`)
+        .join("");
+      const legenda = block.titulo ? `<caption>${escapeHtml(block.titulo)}</caption>` : "";
+      out.push(`<table>${legenda}<thead><tr>${cab}</tr></thead><tbody>${corpo}</tbody></table>`);
+      continue;
+    }
+    if (block._type === "listaSinais" && block.itens?.length) {
+      if (block.titulo) out.push(`<p><strong>${escapeHtml(block.titulo)}</strong></p>`);
+      out.push(`<ul>${block.itens.map((t) => `<li>${escapeHtml(t)}</li>`).join("")}</ul>`);
+      if (block.nota) out.push(`<p>${escapeHtml(block.nota)}</p>`);
+      continue;
+    }
+    if (block._type === "fechoConsulta") {
+      if (block.titulo) out.push(`<p><strong>${escapeHtml(block.titulo)}</strong></p>`);
+      if (block.texto) out.push(`<p>${escapeHtml(block.texto)}</p>`);
+      const origem = encodeURIComponent(block.origem || "artigo-fecho");
+      out.push(
+        `<p><a href="https://catarinaveigaagendamento.as.me/?utm_source=site&amp;utm_medium=organico&amp;utm_campaign=consulta-inicial&amp;utm_content=${origem}">${escapeHtml(block.botao || "Marcar consulta")}</a></p>`,
+      );
+      if (block.alternativa && block.alternativaHref)
+        out.push(
+          `<p>${escapeHtml(block.alternativa)} <a href="${escapeHtml(normalizarHref(block.alternativaHref))}">${escapeHtml(block.alternativaTexto || "Saber mais")}</a></p>`,
+        );
+      continue;
+    }
     if (block._type === "image" && block.asset) {
       const alt = escapeHtml(block.alt || "");
       out.push(`<img src="${block.asset.url || block.asset._ref || ""}" alt="${alt}" loading="lazy" />`);
