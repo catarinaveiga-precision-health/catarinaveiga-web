@@ -121,7 +121,7 @@ const InsulinaJejum = () => {
 
   return (
     <SEOPageLayout
-      title="Insulina em Jejum Elevada: O Que Significa | Catarina Veiga"
+      title="Insulina em jejum (insulinemia): valores e o que significa | Catarina Veiga"
       description="Insulina em jejum elevada com glicose normal? Descobre o que a hiperinsulinemia significa antes de um diagnóstico de pré-diabetes."
       canonical="https://www.catarinaveiga.com/insulina-jejum-o-que-significa"
       structuredData={structuredData}

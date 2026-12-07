@@ -363,7 +363,7 @@ const pages = [
   // Homepage (v2) · vende a Consulta Inicial (€120)
   {
     path: "/",
-    title: "Catarina Veiga | Medicina Funcional: Exames Normais, Corpo Não",
+    title: "Medicina Funcional Integrativa Online | Catarina Veiga, Cascais",
     description:
       "Medicina funcional integrativa para mulheres cujos exames dão normais mas o corpo não. Fadiga, hormonas, tiroide e perimenopausa, investigadas à causa, quando a medicina convencional não deu respostas.",
     h1: "Os teus exames estão normais. O teu corpo não.",
@@ -379,7 +379,7 @@ const pages = [
   {
     path: "/ferritina-baixa-sintomas",
     title:
-      "Ferritina Baixa com Hemoglobina Normal: Sintomas e Causas | Catarina Veiga",
+      "Ferritina baixa e hemoglobina normal: sintomas e causas | Catarina Veiga",
     description:
       "Ferritina baixa com hemoglobina normal? Sintomas, causas e a diferença entre valores laboratoriais e funcionais: porque há défice de ferro sem anemia.",
     h1: "Ferritina baixa com hemoglobina normal: sintomas e causas",
@@ -486,7 +486,7 @@ const pages = [
   {
     path: "/insulina-jejum-o-que-significa",
     title:
-      "Insulina em Jejum Elevada: O Que Significa | Catarina Veiga",
+      "Insulina em jejum (insulinemia): valores e o que significa | Catarina Veiga",
     description:
       "Insulina em jejum elevada com glicose normal? Descobre o que a hiperinsulinemia significa antes de um diagnóstico de pré-diabetes.",
     h1: "Insulina em jejum elevada: o marcador que aparece anos antes do diagnóstico",
@@ -709,7 +709,7 @@ const pages = [
   {
     path: "/pequenos-almocos-ricos-em-proteina",
     title:
-      "Pequeno-Almoço Proteico: Porquê, Quanto e O Que Comer | Catarina Veiga",
+      "Pequeno-almoço proteico: ideias rápidas e quanta proteína | Catarina Veiga",
     description:
       "O que é um pequeno-almoço proteico, porquê 25 a 30 g de proteína e 6 opções práticas. Menos cravings, mais energia estável e saciedade, especialmente na perimenopausa.",
     h1: "Pequenos-almoços ricos em proteína: porquê, quanto e o que comer",
@@ -790,7 +790,7 @@ const pages = [
     // Página da consulta inicial. Sem entrada aqui o Vercel serve o 404
     // estatico, porque o prerender gera um ficheiro por rota conhecida.
     path: "/consulta-inicial",
-    title: "Consulta inicial · Catarina Veiga · A pergunta não é o que tem, é porquê",
+    title: "Consulta inicial de Medicina Funcional | Catarina Veiga",
     description:
       "Consulta inicial de 90 minutos, online. Para mulheres que já contaram esta história a várias pessoas, ouviram que está tudo normal, e saíram sem explicação nenhuma. Não precisa de ter análises feitas.",
     h1: "A pergunta não é o que tem. É porquê.",
