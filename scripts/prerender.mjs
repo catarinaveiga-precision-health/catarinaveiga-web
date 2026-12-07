@@ -1329,6 +1329,33 @@ async function main() {
   // FAQPage JSON-LD por slug. As respostas replicam frases visiveis no corpo
   // do artigo (obrigatorio: o LD tem de refletir conteudo visivel na pagina).
   const BLOG_FAQ = {
+    // Replica VERBATIM as FAQ do corpo (scripts/publicar-post-barriga-inchada.py).
+    "barriga-inchada-fim-do-dia": [
+      {
+        q: "A barriga inchada é sempre sinal de intolerância alimentar?",
+        a: "Não. Muitas vezes a pessoa reage a vários alimentos porque o intestino está lento ou a flora está desequilibrada, e não por ter uma intolerância a cada um deles. Por isso tirar alimentos um a um costuma dar resultados curtos.",
+      },
+      {
+        q: "Devo fazer a dieta FODMAP sozinha?",
+        a: "A dieta baixa em FODMAP é das abordagens com melhores resultados no inchaço associado ao cólon irritável [7]. Mas é restritiva e não foi pensada para durar meses: tem três fases (retirar, reintroduzir e personalizar), e as recomendações médicas sugerem fazê-la com acompanhamento profissional [3]. Sem a reintrodução, acabas a comer cada vez menos variedade, o que também prejudica a flora intestinal.",
+      },
+      {
+        q: "Porque é que incho mais antes do período?",
+        a: "Os sintomas digestivos tendem a piorar quando o estrogénio e a progesterona descem, nos dias antes e durante a menstruação [5]. Se o inchaço segue sempre o ciclo, isso é uma pista importante para a consulta.",
+      },
+      {
+        q: "Preciso de fazer um teste ao microbioma ou ao SIBO?",
+        a: "Nem sempre. Sem sinais de alarme, muitas vezes a história clínica e as análises que já tens chegam para definir os primeiros passos [2]. Quando o padrão o justifica, posso prescrever o teste respiratório ao SIBO (hidrogénio e metano), o GI360 ou os ácidos orgânicos.",
+      },
+      {
+        q: "Os probióticos ajudam no inchaço?",
+        a: "Os resultados dos estudos são contraditórios: a associação americana de gastrenterologia não os recomenda para o inchaço, e o consenso europeu admite-os em alguns casos [2][3]. Tomar um probiótico ao acaso raramente resolve. Primeiro é preciso perceber o mecanismo.",
+      },
+      {
+        q: "A consulta é presencial?",
+        a: "Por agora é só online, para Portugal e para o estrangeiro, em português ou inglês.",
+      },
+    ],
     "conversao-t4-t3-tsh-normal-cansada": [
       {
         q: "Posso ter sintomas de tiroide com o TSH normal?",
