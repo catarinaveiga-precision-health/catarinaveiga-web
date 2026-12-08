@@ -179,7 +179,7 @@ const PequenosAlmocosRicosProteina = () => {
 
   return (
     <SEOPageLayout
-      title="Pequeno-Almoço Proteico: Porquê, Quanto e O Que Comer | Catarina Veiga"
+      title="Pequeno-almoço proteico: ideias rápidas e quanta proteína | Catarina Veiga"
       description="O que é um pequeno-almoço proteico, porquê 25 a 30 g de proteína e 6 opções práticas. Menos cravings, mais energia estável e saciedade, especialmente na perimenopausa."
       canonical="https://www.catarinaveiga.com/pequenos-almocos-ricos-em-proteina"
       structuredData={structuredData}

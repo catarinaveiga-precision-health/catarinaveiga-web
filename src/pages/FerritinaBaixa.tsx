@@ -161,7 +161,7 @@ const FerritinaBaixa = () => {
 
   return (
     <SEOPageLayout
-      title="Ferritina Baixa com Hemoglobina Normal: Sintomas e Causas | Catarina Veiga"
+      title="Ferritina baixa e hemoglobina normal: sintomas e causas | Catarina Veiga"
       description="Ferritina baixa com hemoglobina normal? Sintomas, causas e a diferença entre valores laboratoriais e funcionais: porque há défice de ferro sem anemia."
       canonical="https://www.catarinaveiga.com/ferritina-baixa-sintomas"
       structuredData={structuredData}
