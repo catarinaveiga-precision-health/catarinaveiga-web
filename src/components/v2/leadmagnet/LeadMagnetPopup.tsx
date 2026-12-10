@@ -84,7 +84,7 @@ export const LeadMagnetPopup = () => {
   /* Páginas de conversão onde o pop-up não pode aparecer: a regra da skill
      de monetização é uma CTA por página, e um modal que tapa o ecrã inteiro
      com uma oferta gratuita é a mais agressiva das CTAs concorrentes. */
-  const SEM_POPUP = ["/", "/sobre", "/consulta-inicial", "/guia-sono", "/ferritina-baixa-sintomas", "/medicina-funcional-vs-convencional", "/avaliacao", "/links", "/english-consultations", "/aletheia"];
+  const SEM_POPUP = ["/", "/sobre", "/consulta-inicial", "/guia-sono", "/ferritina-baixa-sintomas", "/medicina-funcional-vs-convencional", "/avaliacao", "/links", "/english-consultations", "/aletheia", "/maya"];
 
   const variante = ROTAS_SONO.includes(location.pathname)
     ? VARIANTES.sono
