@@ -930,6 +930,15 @@ const pages = [
       "Um protocolo clínico de reset circadiano para mulheres em perimenopausa. Os três erros que confundem higiene de sono com insónia, e o que fazer em vez disso. 18 páginas, sintetizadas a partir de mais de 200 consultas reais. Gratuito, em troca do email.",
   },
   {
+    path: "/maya",
+    title: "Maya · Ideias de Refeições Anti-Inflamatórias | Catarina Veiga",
+    description:
+      "Diz à Maya que refeição é, quanto tempo tens e para quantas pessoas. Recebes três opções anti-inflamatórias com ingredientes da época. Assistente de nutrição funcional da Catarina Veiga, gratuita.",
+    h1: "Não sabes o que cozinhar hoje?",
+    intro:
+      "A Maya é a assistente de nutrição funcional da Catarina Veiga. Diz-lhe que refeição é, quanto tempo tens e para quantas pessoas, e recebes três opções anti-inflamatórias com ingredientes da época. Dá ideias de refeições: não avalia sintomas nem substitui uma consulta. Gratuita, em troca do email.",
+  },
+  {
     path: "/termos-utilizacao",
     title: "Termos de Utilização · Catarina Veiga",
     description:
@@ -1208,6 +1217,7 @@ const LASTMOD_ROTAS = {
   "/recursos": "2026-11-18",
   "/guia-saciedade": "2026-11-18",
   "/guia-sono": "2026-11-18",
+  "/maya": "2026-12-10",
   "/aletheia": "2026-11-18",
   "/english-consultations": "2026-11-18",
 };

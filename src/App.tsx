@@ -41,6 +41,7 @@ const Testemunhos = pagina(() => import("./pages/Testemunhos"));
 const Aletheia = pagina(() => import("./pages/Aletheia"));
 const GuiaSaciedade = pagina(() => import("./pages/GuiaSaciedade"));
 const GuiaSono = pagina(() => import("./pages/GuiaSono"));
+const Maya = pagina(() => import("./pages/Maya"));
 const EnglishConsultations = pagina(() => import("./pages/EnglishConsultations"));
 
 export const rotasPaginas = [
@@ -72,6 +73,7 @@ export const rotasPaginas = [
   ["/aletheia", Aletheia],
   ["/guia-saciedade", GuiaSaciedade],
   ["/guia-sono", GuiaSono],
+  ["/maya", Maya],
   ["/english-consultations", EnglishConsultations],
   ["*", NotFound],
 ] as const;
@@ -119,6 +121,7 @@ const App = () => (
             <Route path="/aletheia" element={<Aletheia />} />
             <Route path="/guia-saciedade" element={<GuiaSaciedade />} />
             <Route path="/guia-sono" element={<GuiaSono />} />
+            <Route path="/maya" element={<Maya />} />
             <Route path="/english-consultations" element={<EnglishConsultations />} />
             <Route path="/en" element={<Navigate to="/english-consultations" replace />} />
             <Route path="/especialidades/medicina-funcional/" element={<Navigate to="/medicina-funcional" replace />} />
