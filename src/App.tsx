@@ -38,7 +38,6 @@ const PequenosAlmocosRicosProteina = pagina(() => import("./pages/PequenosAlmoco
 const ExamesNormaisMasSintomas = pagina(() => import("./pages/ExamesNormaisMasSintomas"));
 const SegundaOpiniaoAnalises = pagina(() => import("./pages/SegundaOpiniaoAnalises"));
 const Testemunhos = pagina(() => import("./pages/Testemunhos"));
-const Aletheia = pagina(() => import("./pages/Aletheia"));
 const GuiaSaciedade = pagina(() => import("./pages/GuiaSaciedade"));
 const GuiaSono = pagina(() => import("./pages/GuiaSono"));
 const EnglishConsultations = pagina(() => import("./pages/EnglishConsultations"));
@@ -69,7 +68,6 @@ export const rotasPaginas = [
   ["/medicina-funcional-vs-convencional", MedicinaFuncionalVsConvencional],
   ["/pequenos-almocos-ricos-em-proteina", PequenosAlmocosRicosProteina],
   ["/exames-normais-mas-sintomas", ExamesNormaisMasSintomas],
-  ["/aletheia", Aletheia],
   ["/guia-saciedade", GuiaSaciedade],
   ["/guia-sono", GuiaSono],
   ["/english-consultations", EnglishConsultations],
@@ -116,7 +114,7 @@ const App = () => (
             <Route path="/medicina-funcional-vs-convencional" element={<MedicinaFuncionalVsConvencional />} />            <Route path="/pequenos-almocos-ricos-em-proteina" element={<PequenosAlmocosRicosProteina />} />
             <Route path="/exames-normais-mas-sintomas" element={<ExamesNormaisMasSintomas />} />
             <Route path="/pequenos-almocos-com-proteina-energia-equilibrio-hormonal-e-simplicidade-para-mulheres-em-peri-e-menopausa" element={<Navigate to="/pequenos-almocos-ricos-em-proteina" replace />} />
-            <Route path="/aletheia" element={<Aletheia />} />
+            <Route path="/aletheia" element={<Navigate to="/consulta-inicial" replace />} />
             <Route path="/guia-saciedade" element={<GuiaSaciedade />} />
             <Route path="/guia-sono" element={<GuiaSono />} />
             <Route path="/english-consultations" element={<EnglishConsultations />} />
