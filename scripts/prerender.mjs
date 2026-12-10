@@ -866,16 +866,6 @@ const pages = [
       "Preview homepage v2 · acompanhamento clínico em saúde hormonal feminina.",
     noindex: true,
   },
-  // Programa Aletheia · landing indexável (canonical próprio)
-  {
-    path: "/aletheia",
-    title: "Programa Aletheia | Catarina Veiga — Medicina Funcional",
-    description:
-      "Programa clínico personalizado para mulheres 35-55 com sintomas não resolvidos. Análise funcional de 66+ biomarcadores e acompanhamento integrado. PT e BR.",
-    h1: "Programa Aletheia",
-    intro:
-      "Programa clínico personalizado para mulheres dos 35 aos 55 anos com sintomas persistentes e exames aparentemente normais. Análise funcional de mais de 66 biomarcadores e acompanhamento integrado, em Portugal e no Brasil.",
-  },
   // Lead magnet · landing de captura
   {
     path: "/guia-saciedade",
@@ -1208,7 +1198,6 @@ const LASTMOD_ROTAS = {
   "/recursos": "2026-11-18",
   "/guia-saciedade": "2026-11-18",
   "/guia-sono": "2026-11-18",
-  "/aletheia": "2026-11-18",
   "/english-consultations": "2026-11-18",
 };
 const dataMaisRecente = (...ds) => ds.filter(Boolean).map((d) => String(d).split("T")[0]).sort().pop();
