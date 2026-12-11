@@ -337,8 +337,8 @@ const pages = [
     path: "/exames-normais-mas-sintomas",
     title: "Exames Normais mas Sintomas Persistentes | Catarina Veiga",
     description:
-      "Fadiga, ansiedade, sono fragmentado e alterações hormonais com análises consideradas normais. Porque acontece, e o que uma leitura integrada da fisiologia feminina procura encontrar.",
-    h1: "Os teus exames estão normais. O teu corpo não.",
+      "Fadiga, ansiedade, sono fragmentado e alterações hormonais com análises normais. Porque acontece e o que uma leitura integrada da fisiologia feminina procura.",
+    h1: "Exames normais mas sintomas persistentes",
     intro:
       "Fadiga persistente. Alterações hormonais. Sono fragmentado. Ansiedade nova. Sintomas que afetam a qualidade de vida, mesmo quando os exames são considerados normais. Os valores de referência descrevem a população, não o funcionamento ótimo: ferritina, vitamina D, insulina, tiroide e perimenopausa são exemplos em que normal e ótimo não coincidem. A leitura integrada cruza história clínica, sintomas, biomarcadores funcionais e contexto de vida.",
     faq: [
@@ -533,7 +533,7 @@ const pages = [
     title:
       "Tiroide com TSH Normal Mas Com Sintomas: Leitura Funcional | Catarina Veiga",
     description:
-      "Tiroide lenta com TSH 'normal'? Fadiga, frio, queda de cabelo apesar de análises normais. O que a medicina funcional vê nos intervalos que o laboratório aceita como normais.",
+      "Tiroide lenta com TSH 'normal'? Fadiga, frio e queda de cabelo apesar de análises normais. O que a medicina funcional vê nos intervalos do laboratório.",
     h1: "Tiroide com TSH normal mas com sintomas: o que a leitura funcional explica",
     intro:
       "O intervalo laboratorial aceita valores até 4.5 mUI/L como normais. Em medicina funcional, valores acima de 2.0 já podem associar-se a lentificação metabólica.",
@@ -596,7 +596,7 @@ const pages = [
     title:
       "Fadiga com Exames Normais: A Quem Recorrer e o Que Investigar | Catarina Veiga",
     description:
-      "Sem energia e cansada mas os exames dão normais? A quem recorrer, porque acontece, e o que a medicina funcional investiga quando a convencional diz que está tudo bem.",
+      "Sem energia e cansada mas os exames dão normais? A quem recorrer, porque acontece e o que a medicina funcional investiga quando te dizem que está tudo bem.",
     h1: "Fadiga com exames normais: a quem recorrer e o que investigar",
     intro:
       "É uma das queixas mais frequentes em medicina, e uma das mais frustrantes. Os exames estão normais, mas o cansaço persiste.",
@@ -624,7 +624,7 @@ const pages = [
     title:
       "Segunda Opinião Sobre Análises Normais: Quando Faz Sentido | Catarina Veiga",
     description:
-      "Análises dadas como normais mas sintomas que continuam? O que muda numa segunda leitura, que exames levar, quando faz sentido pedir e o que esperar do resultado.",
+      "Análises dadas como normais mas sintomas que continuam? O que muda numa segunda leitura, que exames levar, quando faz sentido pedir e o que esperar.",
     h1: "Segunda opinião sobre análises normais: quando faz sentido",
     intro:
       "Foste informada de que está tudo normal e os sintomas continuam. Uma segunda leitura não é repetir exames: é interpretar os que já tens com outra pergunta. A leitura convencional pergunta se existe doença detectável; a leitura funcional pergunta se estes valores explicam os sintomas e são compatíveis com função óptima.",
@@ -755,7 +755,7 @@ const pages = [
     path: "/sobre",
     title: "Sobre a Catarina Veiga · Medicina funcional integrativa",
     description:
-      "Catarina Veiga, medicina funcional integrativa em Parede, Cascais e online. Bioquímica sanguínea, nutrição funcional e testes de microbioma e hormonas, para mulheres a quem disseram que está tudo normal.",
+      "Catarina Veiga, medicina funcional integrativa em Parede, Cascais e online. Para mulheres a quem disseram que está tudo normal.",
     h1: "Olá, sou a Catarina Veiga.",
     intro:
       "Leio dados biológicos complexos e transformo-os em decisões claras, para mulheres a quem disseram que está tudo normal. Fiz o caminho da medicina funcional primeiro como paciente, depois como estudante, e hoje como praticante.",
@@ -842,19 +842,23 @@ const pages = [
     // antes o HTML estatico dizia uma coisa e a pagina montada outra.
     title: "Compreender as Tuas Análises e Sintomas | Catarina Veiga — Medicina Funcional",
     description:
-      "Artigos educativos sobre biomarcadores como ferritina, TSH, insulina e vitamina D. Descobre porque podes ter sintomas mesmo com análises normais. Biblioteca curada de medicina funcional.",
+      "Artigos educativos sobre biomarcadores como ferritina, TSH, insulina e vitamina D. Descobre porque podes ter sintomas mesmo com análises normais.",
     h1: "Compreender as Tuas Análises e Sintomas",
     intro:
       "Ferramentas e recursos gratuitos para compreenderes melhor a tua saúde hormonal.",
   },
   {
     path: "/avaliacao",
-    title: "Autoavaliação · Catarina Veiga",
+    title: "Autoavaliação gratuita de análises | Catarina Veiga",
     description:
-      "Autoavaliação gratuita com mais de 15 biomarcadores lidos com intervalos funcionais. Ajuda-te a chegar à consulta — comigo ou com o teu médico — com perguntas estruturadas.",
-    h1: "Os teus exames estão normais. O teu corpo não.",
+      "Autoavaliação gratuita: mais de 15 biomarcadores lidos com intervalos funcionais, para chegares à consulta com perguntas estruturadas.",
+    h1: "Autoavaliação gratuita de análises",
     intro:
-      "Autoavaliação gratuita com mais de 15 biomarcadores lidos com intervalos funcionais. Ajuda-te a chegar à consulta — comigo ou com o teu médico — com perguntas estruturadas.",
+      "Os teus exames estão normais. O teu corpo não. Autoavaliação gratuita com mais de 15 biomarcadores lidos com intervalos funcionais. Ajuda-te a chegar à consulta — comigo ou com o teu médico — com perguntas estruturadas.",
+    // A ferramenta so existe com JavaScript. Este texto descreve o que la
+    // esta (passos, sistemas e biomarcadores de src/pages/Avaliacao.tsx), para
+    // o HTML estatico nao ficar com 60 palavras. Atualizar se a lista mudar.
+    extraHtml: `<h2 style="font-size:1.4rem;line-height:1.3;margin:40px 0 8px">Como funciona</h2><p style="line-height:1.6">Demora menos de 2 minutos. Indicas os teus objetivos e o teu perfil, introduzes os valores das análises que já tens e recebes uma leitura funcional de cada valor, organizada por sistema, com os próximos passos.</p><h2 style="font-size:1.4rem;line-height:1.3;margin:40px 0 8px">Que análises podes introduzir</h2><ul style="line-height:1.7"><li><strong>Ferro e energia:</strong> hemoglobina, ferritina, ferro sérico, transferrina e saturação de transferrina.</li><li><strong>Tiróide:</strong> TSH, T3 livre e T4 livre.</li><li><strong>Metabolismo glicémico:</strong> glicose em jejum e insulina em jejum.</li><li><strong>Inflamação:</strong> PCR, homocisteína e velocidade de sedimentação.</li><li><strong>Metabolismo:</strong> vitamina D, vitamina B12 e ácido fólico.</li><li><strong>Eixo do stress:</strong> cortisol da manhã e DHEA-S.</li></ul><p style="line-height:1.6">Não precisas de ter todos os valores: a leitura faz-se com os que tiveres. Se ainda não fizeste análises, a <a href="/consulta-inicial" style="color:#4A5957">consulta inicial</a> não exige nenhuma. Para perceber cada valor em detalhe, vê a <a href="/recursos" style="color:#4A5957">biblioteca</a>.</p>`,
   },
   {
     path: "/v2",
@@ -871,7 +875,7 @@ const pages = [
     path: "/guia-saciedade",
     title: "Guia Gratuito · Porque tem fome pouco depois de comer? · Catarina Veiga",
     description:
-      "Explicação clínica da fisiologia da saciedade, erros comuns que aumentam a fome e 29 receitas ricas em proteína. Para mais saciedade, menos cravings e energia estável.",
+      "A fisiologia da saciedade, os erros comuns que aumentam a fome e 29 receitas ricas em proteína. Para mais saciedade, menos cravings e energia estável.",
     h1: "Porque tem fome pouco depois de comer?",
     intro:
       "Os exames podem estar normais. O seu corpo não. Receba gratuitamente o guia com explicação simples da fisiologia da saciedade, os erros mais comuns que aumentam a fome, estratégias práticas para energia e controlo alimentar, e 29 receitas ricas em proteína.",
@@ -881,7 +885,7 @@ const pages = [
     path: "/english-consultations",
     title: "Women's Health & Perimenopause Support in Portugal | Catarina Veiga",
     description:
-      "English-speaking consultations for women experiencing fatigue, poor sleep, anxiety, perimenopause symptoms and persistent health concerns. Online and in Cascais, Portugal.",
+      "English-speaking consultations for women with fatigue, poor sleep, anxiety and perimenopause symptoms. Online and in Cascais, Portugal.",
     h1: "You've been told everything looks normal. So why don't you feel normal?",
     intro:
       "English-speaking consultations for women with persistent symptoms despite normal blood tests. Fatigue, poor sleep, anxiety, brain fog, perimenopause. Online worldwide or in-person in Parede, Cascais.",
@@ -914,7 +918,7 @@ const pages = [
     path: "/guia-sono",
     title: "Guia Gratuito: Achas Que Tens Insónia. Não Tens. | Catarina Veiga",
     description:
-      "Protocolo clínico de reset circadiano para mulheres em perimenopausa. Os 3 erros que confundem higiene de sono com insónia, autoavaliação e protocolo de 4 semanas. 18 páginas, gratuito.",
+      "Reset circadiano para mulheres em perimenopausa: os 3 erros que confundem higiene de sono com insónia, autoavaliação e protocolo de 4 semanas. Gratuito.",
     h1: "Achas que tens insónia. Não tens.",
     intro:
       "Um protocolo clínico de reset circadiano para mulheres em perimenopausa. Os três erros que confundem higiene de sono com insónia, e o que fazer em vez disso. 18 páginas, sintetizadas a partir de mais de 200 consultas reais. Gratuito, em troca do email.",
@@ -938,6 +942,17 @@ const pages = [
 const NAV_RODAPE = JSON.parse(
   readFileSync(new URL("../src/data/navegacao-rodape.json", import.meta.url), "utf-8")
 ).itens;
+// "Ler tambem": o mesmo ficheiro que o src/components/seo/LinksRelacionados.tsx.
+const LINKS_RELACIONADOS = JSON.parse(
+  readFileSync(new URL("../src/data/links-relacionados.json", import.meta.url), "utf-8")
+).porPagina;
+const lerTambemHtml = (path) => {
+  const ligacoes = LINKS_RELACIONADOS[path];
+  if (!ligacoes || !ligacoes.length) return "";
+  return `<nav aria-label="Ler também" style="margin-top:32px"><p><strong>Ler também</strong></p><ul>${ligacoes
+    .map((l) => `<li><a href="${l.href}" style="color:#4A5957">${escapeHtml(l.label)}</a></li>`)
+    .join("")}</ul></nav>`;
+};
 const navEstaticaHtml = (path) =>
   `<nav aria-label="Navegação" style="margin-top:32px;line-height:1.9;font-size:0.95rem">${NAV_RODAPE.filter(
     (n) => n.href !== path
@@ -998,7 +1013,7 @@ function generatePage({ path, title, description, h1, intro, ogImage, bodyHtml, 
             )
             .join("")}</section>`
         : "";
-    staticContent = `<div style="max-width:720px;margin:80px auto;padding:0 24px;font-family:system-ui,sans-serif"><h1 style="font-size:2rem;line-height:1.2;margin-bottom:16px">${escapeHtml(h1)}</h1><p style="color:#666;font-size:1.1rem;line-height:1.6">${escapeHtml(intro)}</p>${extraHtml || ""}${faqHtml}${navEstaticaHtml(path)}</div>`;
+    staticContent = `<div style="max-width:720px;margin:80px auto;padding:0 24px;font-family:system-ui,sans-serif"><h1 style="font-size:2rem;line-height:1.2;margin-bottom:16px">${escapeHtml(h1)}</h1><p style="color:#666;font-size:1.1rem;line-height:1.6">${escapeHtml(intro)}</p>${extraHtml || ""}${faqHtml}${lerTambemHtml(path)}${navEstaticaHtml(path)}</div>`;
   }
 
   let html = TEMPLATE;
@@ -1180,25 +1195,28 @@ const LASTMOD_BLOG_CODIGO = {
   "analises-normais-sintomas-persistentes": "2026-10-14",
 };
 const LASTMOD_ROTAS = {
-  "/sobre": "2026-10-06",
-  "/ferritina-baixa-sintomas": "2026-10-14",
-  "/insulina-jejum-o-que-significa": "2026-10-05",
   "/consulta-inicial": "2026-10-03",
   // 18/11: o HTML estatico passou a incluir o corpo completo (prerender-bodies).
   // Mudou o que os rastreadores veem, nao o texto da pagina.
-  "/pequenos-almocos-ricos-em-proteina": "2026-12-04",
-  "/vitamina-d-valores-funcionais": "2026-11-18",
-  "/fadiga-exames-normais": "2026-11-18",
-  "/exames-normais-mas-sintomas": "2026-11-18",
-  "/segunda-opiniao-analises-normais": "2026-11-18",
-  "/perimenopausa-sintomas": "2026-11-18",
-  "/tsh-normal-mas-com-sintomas": "2026-11-18",
-  "/medicina-funcional": "2026-11-18",
   "/metodo": "2026-11-18",
-  "/recursos": "2026-11-18",
-  "/guia-saciedade": "2026-11-18",
-  "/guia-sono": "2026-11-18",
-  "/english-consultations": "2026-11-18",
+  // 11/12: descriptions encurtadas, h1 proprio em /exames-normais-mas-sintomas e
+  // /avaliacao, texto estatico da /avaliacao e bloco "Ler tambem" (links-relacionados.json).
+  "/exames-normais-mas-sintomas": "2026-12-11",
+  "/avaliacao": "2026-12-11",
+  "/tsh-normal-mas-com-sintomas": "2026-12-11",
+  "/fadiga-exames-normais": "2026-12-11",
+  "/segunda-opiniao-analises-normais": "2026-12-11",
+  "/sobre": "2026-12-11",
+  "/recursos": "2026-12-11",
+  "/guia-saciedade": "2026-12-11",
+  "/guia-sono": "2026-12-11",
+  "/english-consultations": "2026-12-11",
+  "/ferritina-baixa-sintomas": "2026-12-11",
+  "/insulina-jejum-o-que-significa": "2026-12-11",
+  "/medicina-funcional": "2026-12-11",
+  "/perimenopausa-sintomas": "2026-12-11",
+  "/pequenos-almocos-ricos-em-proteina": "2026-12-11",
+  "/vitamina-d-valores-funcionais": "2026-12-11",
 };
 const dataMaisRecente = (...ds) => ds.filter(Boolean).map((d) => String(d).split("T")[0]).sort().pop();
 

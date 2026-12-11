@@ -97,7 +97,7 @@ const FadigaExamesNormais = () => {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Fadiga com Exames Normais: A Quem Recorrer e o Que Investigar",
-    "description": "Sem energia e cansada mas os exames dão normais? A quem recorrer, porque acontece, e o que a medicina funcional investiga quando a convencional diz que está tudo bem.",
+    "description": "Sem energia e cansada mas os exames dão normais? A quem recorrer, porque acontece e o que a medicina funcional investiga quando te dizem que está tudo bem.",
     "url": "https://www.catarinaveiga.com/fadiga-exames-normais",
     "inLanguage": "pt",
     "publisher": { "@type": "Organization", "name": "Catarina Veiga — Medicina Funcional Integrativa", "url": "https://www.catarinaveiga.com" },
@@ -106,7 +106,7 @@ const FadigaExamesNormais = () => {
   return (
     <SEOPageLayout
       title="Fadiga com Exames Normais: A Quem Recorrer e o Que Investigar | Catarina Veiga"
-      description="Sem energia e cansada mas os exames dão normais? A quem recorrer, porque acontece, e o que a medicina funcional investiga quando a convencional diz que está tudo bem."
+      description="Sem energia e cansada mas os exames dão normais? A quem recorrer, porque acontece e o que a medicina funcional investiga quando te dizem que está tudo bem."
       canonical="https://www.catarinaveiga.com/fadiga-exames-normais"
       structuredData={structuredData}
     >
