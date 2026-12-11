@@ -121,7 +121,7 @@ const TshNormal = () => {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Tiroide com TSH Normal Mas Com Sintomas: Leitura Funcional",
-    "description": "Tiroide lenta com TSH 'normal'? Fadiga, frio, queda de cabelo apesar de análises normais. O que a medicina funcional vê nos intervalos que o laboratório aceita como normais.",
+    "description": "Tiroide lenta com TSH 'normal'? Fadiga, frio e queda de cabelo apesar de análises normais. O que a medicina funcional vê nos intervalos do laboratório.",
     "url": "https://www.catarinaveiga.com/tsh-normal-mas-com-sintomas",
     "inLanguage": "pt",
     "publisher": { "@type": "Organization", "name": "Catarina Veiga — Medicina Funcional Integrativa", "url": "https://www.catarinaveiga.com" },
@@ -130,7 +130,7 @@ const TshNormal = () => {
   return (
     <SEOPageLayout
       title="Tiroide com TSH Normal Mas Com Sintomas: Leitura Funcional | Catarina Veiga"
-      description="Tiroide lenta com TSH 'normal'? Fadiga, frio, queda de cabelo apesar de análises normais. O que a medicina funcional vê nos intervalos que o laboratório aceita como normais."
+      description="Tiroide lenta com TSH 'normal'? Fadiga, frio e queda de cabelo apesar de análises normais. O que a medicina funcional vê nos intervalos do laboratório."
       canonical="https://www.catarinaveiga.com/tsh-normal-mas-com-sintomas"
       structuredData={structuredData}
     >
