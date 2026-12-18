@@ -961,10 +961,11 @@ const Avaliacao = () => {
 
       {/* Hero */}
       <section className="pt-32 pb-12 px-6 text-center bg-v2-paper">
-        <p className="label-uppercase text-v2-sage mb-4 tracking-widest text-xs">Autoavaliação</p>
-        <h1 className="font-serif text-4xl md:text-5xl text-v2-ink leading-tight max-w-3xl mx-auto">
+        {/* O h1 e a linha pequena: a frase grande e o h1 da home. */}
+        <h1 className="label-uppercase text-v2-sage mb-4 tracking-widest text-xs">Autoavaliação gratuita de análises</h1>
+        <p className="font-serif text-4xl md:text-5xl text-v2-ink leading-tight max-w-3xl mx-auto">
           Os teus exames estão normais.<br />O teu corpo não.
-        </h1>
+        </p>
         <p className="mt-6 text-v2-ink-mute max-w-2xl mx-auto text-base font-sans leading-relaxed">
           Ajuda-te a chegar à consulta, comigo ou com o teu médico, com perguntas estruturadas.
         </p>

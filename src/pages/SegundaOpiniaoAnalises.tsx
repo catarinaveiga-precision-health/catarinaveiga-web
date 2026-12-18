@@ -106,7 +106,7 @@ const SegundaOpiniaoAnalises = () => {
   return (
     <SEOPageLayout
       title="Segunda Opinião Sobre Análises Normais: Quando Faz Sentido | Catarina Veiga"
-      description="Análises dadas como normais mas sintomas que continuam? O que muda numa segunda leitura, que exames levar, quando faz sentido pedir e o que esperar do resultado."
+      description="Análises dadas como normais mas sintomas que continuam? O que muda numa segunda leitura, que exames levar, quando faz sentido pedir e o que esperar."
       canonical="https://www.catarinaveiga.com/segunda-opiniao-analises-normais"
       structuredData={structuredData}
     >

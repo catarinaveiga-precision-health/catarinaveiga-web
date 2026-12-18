@@ -4,6 +4,7 @@ import { FooterV2 } from "@/components/v2/layout/FooterV2";
 import LegalBand from "@/components/LegalBand";
 import MobileCTA from "@/components/MobileCTA";
 import { ArticleLeadMagnetCTA } from "@/components/v2/leadmagnet/ArticleLeadMagnetCTA";
+import LinksRelacionados from "@/components/seo/LinksRelacionados";
 
 interface SEOPageLayoutProps {
   title: string;
@@ -28,6 +29,7 @@ const SEOPageLayout = ({ title, description, canonical, structuredData, children
     </Helmet>
     <NavbarV2 />
     <main>{children}</main>
+    <LinksRelacionados />
     {!hideLeadMagnet && (
       <div className="max-w-3xl mx-auto px-6">
         <ArticleLeadMagnetCTA />

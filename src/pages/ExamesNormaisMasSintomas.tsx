@@ -56,12 +56,14 @@ const HeroManifesto = () => {
       </nav>
 
       <div className="max-w-3xl mx-auto fade-up">
-        <p className="font-sans text-[11px] font-normal tracking-[0.25em] uppercase text-matcha mb-6">
-          A tese de Catarina Veiga
-        </p>
-        <h1 className="font-serif text-[2.5rem] md:text-[3.5rem] lg:text-[4rem] font-light text-foreground leading-[1.1] mb-8">
-          Os teus exames estão normais. O teu corpo não.
+        {/* O h1 e a linha pequena: a frase grande repete-se na home e na
+            /avaliacao, e tres paginas com o mesmo h1 nao se distinguem. */}
+        <h1 className="font-sans text-[11px] font-normal tracking-[0.25em] uppercase text-matcha mb-6">
+          Exames normais mas sintomas persistentes
         </h1>
+        <p className="font-serif text-[2.5rem] md:text-[3.5rem] lg:text-[4rem] font-light text-foreground leading-[1.1] mb-8">
+          Os teus exames estão normais. O teu corpo não.
+        </p>
         <p className="font-sans font-normal text-lg md:text-xl text-foreground/60 leading-relaxed max-w-2xl mb-12">
           Fadiga persistente. Alterações hormonais. Sono fragmentado. Ansiedade
           nova. Sintomas que afetam a qualidade de vida, mesmo quando os exames
@@ -261,7 +263,7 @@ const ExamesNormaisMasSintomas = () => {
   return (
     <SEOPageLayout
       title="Exames Normais mas Sintomas Persistentes | Catarina Veiga"
-      description="Fadiga, ansiedade, sono fragmentado e alterações hormonais com análises consideradas normais. Porque acontece, e o que uma leitura integrada da fisiologia feminina procura encontrar."
+      description="Fadiga, ansiedade, sono fragmentado e alterações hormonais com análises normais. Porque acontece e o que uma leitura integrada da fisiologia feminina procura."
       canonical="https://www.catarinaveiga.com/exames-normais-mas-sintomas"
       structuredData={structuredData}
       hideLeadMagnet

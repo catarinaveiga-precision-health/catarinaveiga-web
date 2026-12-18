@@ -145,7 +145,7 @@ const Recursos = () => {
         </title>
         <meta
           name="description"
-          content="Artigos educativos sobre biomarcadores como ferritina, TSH, insulina e vitamina D. Descobre porque podes ter sintomas mesmo com análises normais. Biblioteca curada de medicina funcional."
+          content="Artigos educativos sobre biomarcadores como ferritina, TSH, insulina e vitamina D. Descobre porque podes ter sintomas mesmo com análises normais."
         />
         <link
           rel="canonical"

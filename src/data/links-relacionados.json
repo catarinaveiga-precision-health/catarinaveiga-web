@@ -1,0 +1,47 @@
+{
+  "_nota": "Ligações 'Ler também' das páginas de conteúdo (11/12/2026). Fonte única: lida pelo src/components/seo/LinksRelacionados.tsx (dentro do SEOPageLayout) e pelo scripts/prerender.mjs, para o HTML estático ter as mesmas ligações internas que a página montada. Criado porque a auditoria de 10/12 encontrou /guia-saciedade sem nenhuma ligação interna e 9 páginas com uma só.",
+  "porPagina": {
+    "/ferritina-baixa-sintomas": [
+      { "label": "Ferritina baixa na mulher: o que significa e o que fazer", "href": "/blog/ferritina-baixa" },
+      { "label": "Tiroide com TSH normal mas com sintomas", "href": "/tsh-normal-mas-com-sintomas" }
+    ],
+    "/insulina-jejum-o-que-significa": [
+      { "label": "Resistência à insulina com glicémia normal: que análise pedir", "href": "/blog/glicemia-normal-resistencia-insulina" },
+      { "label": "Guia gratuito: porque tens fome pouco depois de comer", "href": "/guia-saciedade" }
+    ],
+    "/tsh-normal-mas-com-sintomas": [
+      { "label": "Colesterol alto numa mulher que come bem: causas hormonais", "href": "/blog/colesterol-alto-mulher-causas-hormonais" },
+      { "label": "Ferritina baixa com hemoglobina normal: sintomas e causas", "href": "/ferritina-baixa-sintomas" }
+    ],
+    "/fadiga-exames-normais": [
+      { "label": "Exames normais mas sintomas persistentes", "href": "/exames-normais-mas-sintomas" },
+      { "label": "Vitamina D baixa: valores funcionais e sintomas", "href": "/vitamina-d-valores-funcionais" },
+      { "label": "Cansaço em setembro: porquê e o que fazer", "href": "/blog/cansaco-em-setembro" }
+    ],
+    "/segunda-opiniao-analises-normais": [
+      { "label": "Exames normais mas sintomas persistentes", "href": "/exames-normais-mas-sintomas" },
+      { "label": "Medicina funcional: o que é e quando pode ajudar", "href": "/medicina-funcional" },
+      { "label": "Acompanhamento de saúde funcional: o que é e como funciona", "href": "/blog/acompanhamento-de-saude-funcional" }
+    ],
+    "/medicina-funcional": [
+      { "label": "Acompanhamento de saúde funcional: o que é e como funciona", "href": "/blog/acompanhamento-de-saude-funcional" },
+      { "label": "Exames normais mas sintomas persistentes", "href": "/exames-normais-mas-sintomas" }
+    ],
+    "/perimenopausa-sintomas": [
+      { "label": "Colesterol alto numa mulher que come bem: causas hormonais", "href": "/blog/colesterol-alto-mulher-causas-hormonais" },
+      { "label": "Laxante natural imediato: o que funciona e o que falha na perimenopausa", "href": "/blog/laxante-natural-imediato" }
+    ],
+    "/pequenos-almocos-ricos-em-proteina": [
+      { "label": "Guia gratuito: porque tens fome pouco depois de comer", "href": "/guia-saciedade" },
+      { "label": "Resistência à insulina com glicémia normal: que análise pedir", "href": "/blog/glicemia-normal-resistencia-insulina" }
+    ],
+    "/vitamina-d-valores-funcionais": [
+      { "label": "Ferritina baixa na mulher: o que significa e o que fazer", "href": "/blog/ferritina-baixa" },
+      { "label": "Medicina funcional: o que é e quando pode ajudar", "href": "/medicina-funcional" }
+    ],
+    "/exames-normais-mas-sintomas": [
+      { "label": "Vitamina D baixa: valores funcionais e sintomas", "href": "/vitamina-d-valores-funcionais" },
+      { "label": "Cansaço em setembro: porquê e o que fazer", "href": "/blog/cansaco-em-setembro" }
+    ]
+  }
+}

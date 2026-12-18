@@ -466,13 +466,13 @@ const EnglishConsultations = () => {
       <title>Women's Health &amp; Perimenopause Support in Portugal | Catarina Veiga</title>
       <meta
         name="description"
-        content="English-speaking consultations for women experiencing fatigue, poor sleep, anxiety, perimenopause symptoms and persistent health concerns. Online and in Cascais, Portugal."
+        content="English-speaking consultations for women with fatigue, poor sleep, anxiety and perimenopause symptoms. Online and in Cascais, Portugal."
       />
       <link rel="canonical" href="https://www.catarinaveiga.com/english-consultations" />
       <meta property="og:title" content="Women's Health &amp; Perimenopause Support in Portugal | Catarina Veiga" />
       <meta
         property="og:description"
-        content="English-speaking consultations for women experiencing fatigue, poor sleep, anxiety, perimenopause symptoms and persistent health concerns. Online and in Cascais, Portugal."
+        content="English-speaking consultations for women with fatigue, poor sleep, anxiety and perimenopause symptoms. Online and in Cascais, Portugal."
       />
       <meta property="og:url" content="https://www.catarinaveiga.com/english-consultations" />
       <meta property="og:type" content="website" />

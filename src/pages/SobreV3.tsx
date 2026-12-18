@@ -657,7 +657,7 @@ const SobreV3 = () => (
       <title>Sobre a Catarina Veiga · Medicina funcional integrativa</title>
       <meta
         name="description"
-        content="Catarina Veiga, medicina funcional integrativa em Parede, Cascais e online. Bioquímica sanguínea, nutrição funcional e testes de microbioma e hormonas, para mulheres a quem disseram que está tudo normal."
+        content="Catarina Veiga, medicina funcional integrativa em Parede, Cascais e online. Para mulheres a quem disseram que está tudo normal."
       />
       <link rel="canonical" href="https://www.catarinaveiga.com/sobre" />
       <script type="application/ld+json">
