@@ -84,7 +84,7 @@ const passos = [
   ["Passo 2", "A consulta", "90 minutos. Histórico, sono, digestão, energia, ciclo e contexto."],
   ["Passo 3", "A leitura", "Os seus valores relidos com intervalos funcionais e cruzados entre si. Se faltar um painel que o laboratório de rotina não faz, como microbioma, hormonas ou ácidos orgânicos, sou praticante registada na Regenerus Labs e na Nordic Labs e é por aí que se pede."],
   ["Passo 4", "O plano", "Hipóteses, prioridades e próximos passos, por escrito."],
-  ["Passo 5", "Segunda consulta", "60 minutos para ver os resultados dos exames e como correu o mês. O plano vai-se adaptando a si."],
+  ["Passo 5", "Segunda consulta", "60 minutos, 80 €, para ver os resultados dos exames e como correu o mês. O plano vai-se adaptando a si."],
 ];
 
 const matriz = [
@@ -155,7 +155,7 @@ const ConsultaInicial = () => (
             Marcar consulta
           </a>
           <p className="fine">
-            90 minutos · online · Portugal e estrangeiro.
+            120 € · 90 minutos · online · Portugal e estrangeiro.
             Não precisa de ter análises feitas.
           </p>
           <p className="cred-line">
@@ -413,7 +413,7 @@ const ConsultaInicial = () => (
           <a className="btn" href={acuityUrl("qualificacao")}>
             Marcar consulta
           </a>
-          <p className="fine">90 minutos · online · Portugal e estrangeiro</p>
+          <p className="fine">120 € · 90 minutos · online · Portugal e estrangeiro</p>
         </div>
       </div>
     </section>
@@ -484,8 +484,9 @@ const ConsultaInicial = () => (
           A pergunta não é o que tem. <em>É porquê.</em>
         </h2>
         <p>
-          Consulta inicial de 90 minutos, online. Traga as análises que já tem.
-          Se não tiver, começamos à mesma.
+          Consulta inicial de 90 minutos, online: 120 €, com a preparação, a
+          releitura das suas análises e o plano escrito incluídos. Traga as
+          análises que já tem. Se não tiver, começamos à mesma.
         </p>
         <a className="btn pale" href={acuityUrl("fecho")}>
           Marcar consulta
