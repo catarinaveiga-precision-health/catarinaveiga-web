@@ -88,7 +88,7 @@ const FAQSection = () => {
     },
     {
       q: "Qual é o valor ideal de ferritina para uma mulher?",
-      a: "O intervalo funcional que uso na prática clínica situa-se entre 70 e 120 ng/mL. O laboratório considera normal qualquer valor acima de 10 ng/mL, o que é um limiar de ausência de anemia e não de suficiência. Entre 50 e 70 muitas mulheres já têm sintomas, abaixo de 50 o défice funcional é comum, e abaixo de 30 as reservas são insuficientes.",
+      a: "O intervalo funcional que uso na prática clínica situa-se entre 70 e 120 ng/mL. O 70 é o meu critério clínico, apoiado em Rushton (Clin Exp Dermatol, 2002), que o recomenda em mulheres com queda de cabelo. O laboratório considera normal qualquer valor acima de 10 ng/mL, o que é um limiar de ausência de anemia e não de suficiência. Entre 50 e 70 muitas mulheres já têm sintomas, abaixo de 50 o défice funcional é comum, e abaixo de 30 as reservas são insuficientes.",
     },
     {
       q: "Porque é que tenho ferritina baixa se como bem?",
@@ -225,7 +225,7 @@ const FerritinaBaixa = () => {
         functional={{
           range: "70 a 120 ng/mL",
           items: [
-            "Abaixo de 70 deixa de haver garantia de ferro nas reservas da medula",
+            "70 é o valor que Rushton recomenda em mulheres com queda de cabelo",
             "Intervalo associado a energia, cabelo e cognição óptimos",
             "Considera as necessidades fisiológicas individuais",
           ],
@@ -238,12 +238,7 @@ const FerritinaBaixa = () => {
         title="Porquê 70, e não 30"
       >
         <p>
-          O limite inferior de 70 não é arbitrário nem é uma preferência
-          minha. Vem de um trabalho de Rushton, publicado em 2002 no Clinical
-          and Experimental Dermatology: abaixo de 70 ng/mL, o limite de
-          confiança de 99 por cento deixa de garantir que existe ferro corado
-          nas reservas da medula óssea. Ou seja, com 45 ou 60 podes já ter as
-          reservas vazias sem que o valor o diga.
+          O 70 é o meu critério clínico, e tem uma referência por trás. Num artigo de 2002 no Clinical and Experimental Dermatology, Rushton recomenda 70 µg/L (o mesmo que ng/mL) em mulheres com queda de cabelo, e reconhece que o papel do ferro nessa queda ainda não estava definitivamente estabelecido.
         </p>
         <p>
           É por isso que uso 70 como piso e não 30, que é o número a partir do
@@ -325,6 +320,45 @@ const FerritinaBaixa = () => {
           afectar a produção. Um VGM aumentado ao mesmo tempo que a ferritina
           está baixa levanta outra hipótese: défice simultâneo de B12 ou
           folato, que mascara os dois.
+        </p>
+      </SEOContentSection>
+
+      <SEOContentSection label="O que fazer" title="Ferritina baixa sem anemia: trata-se?">
+        <p>
+          Sim. Se a ferritina está baixa, trato de a subir, mesmo com a hemoglobina normal. Há ensaios em mulheres cansadas, sem anemia e com ferritina abaixo de 50, em que o ferro reduziu o cansaço mais do que o placebo. Não vejo razão para esperar pela anemia.
+        </p>
+        <p>
+          Aponto para 70 ng/mL. É o meu critério clínico, e convém dizê-lo, porque as orientações internacionais não concordam num alvo único.
+        </p>
+        <p>
+          Conta com meses. Num dos ensaios, com 80 mg de ferro por dia, a ferritina subiu em 12 semanas cerca de 11 µg/L a mais do que com placebo. Quem tolera mal o ferro pode tomá-lo em dias alternados: para a mesma quantidade total, a ferritina sobe o mesmo e há menos queixas digestivas, mas demora o dobro do tempo.
+        </p>
+        <p>
+          Antes de tomares ferro, convém ter a ferritina e a saturação de transferrina avaliadas. Ferro a mais também faz mal.
+        </p>
+        <p className="text-[13px] text-foreground/60">
+          Fontes: Verdon et al., BMJ, 2003; Vaucher et al., CMAJ, 2012; von Siebenthal et al., eClinicalMedicine, 2023.
+        </p>
+      </SEOContentSection>
+
+      <SEOContentSection label="A causa" title="De onde vem a falta de ferro" bg="almond">
+        <p>
+          Se não se encontra a causa, a ferritina volta a descer.
+        </p>
+        <p>
+          Antes da menopausa, começo pela menstruação, que é a explicação mais provável. Depois vejo o aparelho digestivo: doença celíaca, gastrite, <em>Helicobacter pylori</em>, cirurgia bariátrica, uso prolongado de protetores gástricos. Também se pode perder sangue pelo estômago ou pelo intestino sem dar por isso, por exemplo com anti-inflamatórios.
+        </p>
+        <p>
+          Pergunto o que comes. Pouca carne ou peixe e dietas restritivas pesam, tal como o café ou o chá às refeições.
+        </p>
+        <p>
+          E há o cobre, de que quase ninguém fala. As enzimas que passam o ferro do intestino e das reservas para o sangue precisam dele, e sem cobre suficiente o ferro pode estar lá e não ser usado. Avalio o cobre e a ceruloplasmina quando a resposta ao ferro fica aquém do esperado, depois de cirurgia bariátrica, em doenças que afetam a absorção, ou em quem toma zinco em dose alta há muito tempo. Avalia-se também a PCR, porque a inflamação faz subir os dois e pode esconder a falta. Não tomes cobre por rotina: em excesso é tóxico para o fígado, e na doença de Wilson está contraindicado.
+        </p>
+        <p>
+          Sangue nas fezes, hemorragia depois da menopausa ou ferritina baixa depois da menopausa: vai ao médico sem demora.
+        </p>
+        <p className="text-[13px] text-foreground/60">
+          Fontes: Snook et al., Gut, 2021; Vashchenko e MacGillivray, Nutrients, 2013; Myint et al., Annals of Hematology, 2018.
         </p>
       </SEOContentSection>
 
