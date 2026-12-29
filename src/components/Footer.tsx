@@ -58,7 +58,7 @@ const Footer = () => {
           <p className="label-uppercase text-ivory text-xs mb-4">{t("footer.contact")}</p>
           <div className="space-y-2 text-[14px] text-ivory/60">
             <p>info@catarinaveiga.com</p>
-            <p>+351 917 823 906</p>
+            <p>+351 937 046 132</p>
             <p>{t("footer.international")}</p>
             <p>{t("footer.consultations")}</p>
           </div>
