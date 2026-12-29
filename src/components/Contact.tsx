@@ -43,7 +43,7 @@ const Contact = () => {
             </div>
             <div className="flex items-start gap-4">
               <Phone size={20} className="text-amber mt-1 flex-shrink-0" />
-              <p className="text-foreground">+351 917 823 906</p>
+              <p className="text-foreground">+351 937 046 132</p>
             </div>
             <div className="flex items-start gap-4">
               <Globe size={20} className="text-amber mt-1 flex-shrink-0" />
