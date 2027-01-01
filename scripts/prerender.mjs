@@ -693,7 +693,7 @@ const pages = [
       },
       {
         q: "Quanto custa uma consulta de medicina funcional?",
-        a: "A consulta inicial dura 90 minutos, em telemedicina, e o valor é indicado na página de marcação. Inclui revisão do histórico clínico e dos exames que já tens, com hipóteses, prioridades e próximos passos concretos no final.",
+        a: "A consulta inicial dura 90 minutos, em telemedicina, e custa 120 €. A consulta de seguimento, de 60 minutos, custa 80 €. Inclui revisão do histórico clínico e dos exames que já tens, com hipóteses, prioridades e próximos passos concretos no final.",
       },
     ],
   },
@@ -1195,7 +1195,7 @@ const LASTMOD_BLOG_CODIGO = {
   "analises-normais-sintomas-persistentes": "2026-10-14",
 };
 const LASTMOD_ROTAS = {
-  "/consulta-inicial": "2026-10-03",
+  "/consulta-inicial": "2026-12-18",
   // 18/11: o HTML estatico passou a incluir o corpo completo (prerender-bodies).
   // Mudou o que os rastreadores veem, nao o texto da pagina.
   "/metodo": "2026-11-18",
