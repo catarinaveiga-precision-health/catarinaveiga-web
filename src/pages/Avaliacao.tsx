@@ -278,8 +278,8 @@ const MARKER_BANDS: Partial<Record<LabKey, Bands>> = {
   },
   ferritina: {
     // 70 a 120: intervalo da pratica clinica da Catarina, confirmado 26 ago 2026.
-    // O piso de 70 tem fonte: Rushton, Clin Exp Dermatol 2002, abaixo de 70 ng/mL
-    // o limite de confianca de 99% deixa de garantir ferro na medula ossea.
+    // O 70 e criterio clinico dela, apoiado em Rushton, Clin Exp Dermatol 2002, que
+    // recomenda 70 ug/L em mulheres com queda de cabelo (nao fala da medula ossea).
     // Antes estava 30 a 100 e contradizia a pagina /ferritina-baixa-sintomas.
     marker: "Ferritina",
     flagLow: 12,
@@ -289,7 +289,7 @@ const MARKER_BANDS: Partial<Record<LabKey, Bands>> = {
     subHigh: 300,
     notes: {
       optimal: "Nível óptimo para energia e função tiroideia.",
-      subLow: "Dentro do 'normal' laboratorial, mas abaixo do intervalo funcional (70 a 120). Abaixo de 70 deixa de haver garantia de ferro nas reservas da medula.",
+      subLow: "Dentro do 'normal' laboratorial, mas abaixo do intervalo funcional (70 a 120). As tuas reservas de ferro podem estar baixas mesmo com a hemoglobina normal.",
       subHigh: "Elevada. Pode refletir inflamação; interpretar com PCR.",
       flagLow: "Reservas de ferro muito baixas. Vale a pena explorar com o teu médico.",
       flagHigh: "Muito elevada. Vale a pena explorar com o teu médico.",
